@@ -1,5 +1,6 @@
 // Tests the web visitor log (api/track.js, api/admin.js) against a small
-// in-memory stand-in for Upstash's REST API. Run:  node tools/test_admin.mjs
+// in-memory stand-in for the database (Upstash REST, then REDIS_URL over TCP).
+// Run:  node tools/test_admin.mjs
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
@@ -27,19 +28,74 @@ function run([cmd, ...a]) {
     default: return { error: `unsupported ${cmd}` };
   }
 }
-const server = createServer((req, res) => {
-  let body = "";
-  req.on("data", (c) => (body += c));
-  req.on("end", () => {
-    assert.equal(req.headers.authorization, "Bearer test-token");
-    const out = JSON.parse(body).map((c) => { const r = run(c); return r && r.error ? r : { result: r }; });
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify(out));
+// Mode 1 (default): Upstash REST. Mode 2 (--tcp): a REDIS_URL server speaking
+// RESP, like the Redis database Vercel Storage creates. The script runs itself
+// again in --tcp mode at the end.
+const TCP = process.argv.includes("--tcp");
+const CRLF = String.fromCharCode(13, 10);
+let server;
+if (!TCP) {
+  server = createServer((req, res) => {
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      assert.equal(req.headers.authorization, "Bearer test-token");
+      const out = JSON.parse(body).map((c) => { const r = run(c); return r && r.error ? r : { result: r }; });
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify(out));
+    });
   });
-});
-await new Promise((r) => server.listen(0, "127.0.0.1", r));
-process.env.UPSTASH_REDIS_REST_URL = `http://127.0.0.1:${server.address().port}`;
-process.env.UPSTASH_REDIS_REST_TOKEN = "test-token";
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  process.env.UPSTASH_REDIS_REST_URL = `http://127.0.0.1:${server.address().port}`;
+  process.env.UPSTASH_REDIS_REST_TOKEN = "test-token";
+} else {
+  const { createServer: createTcp } = await import("node:net");
+  const enc = (v) =>
+    v === null ? `$-1${CRLF}`
+    : Array.isArray(v) ? `*${v.length}${CRLF}${v.map(enc).join("")}`
+    : typeof v === "number" ? `:${v}${CRLF}`
+    : v && v.error ? `-ERR ${v.error}${CRLF}`
+    : v === "OK" ? `+OK${CRLF}`
+    : `$${Buffer.byteLength(String(v))}${CRLF}${v}${CRLF}`;
+  // Reads one "*N / $len arg" command from the buffer: [args, rest] or null.
+  const readCommand = (buf) => {
+    let p = buf.indexOf(CRLF);
+    if (buf[0] !== 42 || p < 0) return null; // 42 = "*"
+    const n = Number(buf.toString("utf8", 1, p));
+    p += 2;
+    const args = [];
+    for (let i = 0; i < n; i++) {
+      const e = buf.indexOf(CRLF, p);
+      if (e < 0) return null;
+      const len = Number(buf.toString("utf8", p + 1, e));
+      if (buf.length < e + 2 + len + 2) return null;
+      args.push(buf.toString("utf8", e + 2, e + 2 + len));
+      p = e + 2 + len + 2;
+    }
+    return [args, buf.subarray(p)];
+  };
+  server = createTcp((sock) => {
+    let buf = Buffer.alloc(0);
+    let authed = false;
+    sock.on("data", (d) => {
+      buf = Buffer.concat([buf, d]);
+      for (let c = readCommand(buf); c; c = readCommand(buf)) {
+        const [args, rest] = c;
+        buf = rest;
+        if (args[0] === "AUTH") {
+          authed = args[1] === "default" && args[2] === "s3cret";
+          sock.write(authed ? `+OK${CRLF}` : `-WRONGPASS bad password${CRLF}`);
+        } else if (!authed) {
+          sock.write(`-NOAUTH Authentication required${CRLF}`);
+        } else {
+          sock.write(enc(run(args)));
+        }
+      }
+    });
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  process.env.REDIS_URL = `redis://default:s3cret@127.0.0.1:${server.address().port}`;
+}
 process.env.ADMIN_PASSWORD = "correct horse battery";
 
 const track = require("../api/track.js");
@@ -158,4 +214,13 @@ await test("log out clears the cookie", async () => {
 });
 
 server.close();
-console.log(`RESULT: PASS (${passed} tests)`);
+console.log(`RESULT: PASS (${passed} tests, ${TCP ? "REDIS_URL over TCP" : "Upstash REST"})`);
+if (!TCP) {
+  const { spawnSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const env = { ...process.env };
+  delete env.UPSTASH_REDIS_REST_URL;
+  delete env.UPSTASH_REDIS_REST_TOKEN;
+  const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), "--tcp"], { stdio: "inherit", env });
+  process.exitCode = r.status ?? 1;
+}

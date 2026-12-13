@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
     if (!auth.isValidSession(req.headers.cookie)) return send(res, 200, page(loginForm("")));
     if (!configured()) {
       return send(res, 200, page(notice("Connect the database",
-        "In Vercel, open Storage → Create Database → Upstash (Redis), connect it to the <b>between-sips</b> project, then redeploy. Plays are logged from then on.") + logoutForm()));
+        "In Vercel, open Storage → Create Database → Redis (or Upstash), connect it to the <b>between-sips</b> project, then redeploy. Plays are logged from then on.") + logoutForm()));
     }
     const url = new URL(req.url, "http://x");
     const range = RANGES.find((r) => String(r.days) === url.searchParams.get("range"))?.days ?? 7;
