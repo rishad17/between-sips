@@ -149,20 +149,6 @@ theme_type_variation = &"TitleMenuButton"
 text = "Quit"
 alignment = 0
 
-[node name="Footer" type="Label" parent="UI/Root"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 158.0
-offset_top = -64.0
-offset_right = 760.0
-offset_bottom = -30.0
-grow_vertical = 0
-theme_type_variation = &"MutedLabel"
-text = "v0.2.0  ·  early build, placeholder art"
-
 [node name="SettingsPanel" parent="UI/Root" instance=ExtResource("3_settings")]
 unique_name_in_owner = true
 visible = false
