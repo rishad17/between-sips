@@ -102,7 +102,7 @@ CAST = {
                  bags=0.2, outfit="blazer", sprite_skirt=0.6, tights=True),
     "theo": dict(sex="m", hair="messy", fringe="messy", eye_w=0.95, eye_h=0.85, tilt=0.12, lash=0.5,
                  stubble=0.25, outfit="cardigan_scarf"),
-    # Visiting couples (no story chapters): Mei & Kai, June & Harold.
+    # Visiting couples (no story chapters): Luna & Ethan, June & Harold.
     "mei": dict(sex="f", hair="ponytail_low", fringe="soft", eye_w=1.0, eye_h=1.05, tilt=-0.02, lash=1.0,
                 outfit="sweater", sprite_skirt=0.62),
     "kai": dict(sex="m", hair="short_neat", fringe="soft", eye_w=0.95, eye_h=0.85, tilt=0.0, lash=0.5, outfit="hoodie"),
@@ -779,7 +779,7 @@ class Hair:
                 tip_y = (-30 if fr == "soft_full" else -46) + r.uniform(-10, 12)
                 parts.append(lock(h, (x * 0.8, -196), (x + r.uniform(-14, 14), tip_y), 58 + r.uniform(-6, 10),
                                   bend=r.uniform(-12, 12)))
-        elif fr == "blunt":  # Hana: straight fringe with a slightly uneven edge.
+        elif fr == "blunt":  # Emilia: straight fringe with a slightly uneven edge.
             rel = [(-128, -150), (-130, -36), (-90, -30), (-60, -34), (-30, -28), (0, -32), (30, -27), (60, -33), (90, -29),
                    (130, -36), (128, -150), (0, -200)]
             parts.append(p.poly(spline(h.pts(rel), True, 6)))

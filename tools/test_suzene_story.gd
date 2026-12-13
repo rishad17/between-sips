@@ -151,7 +151,7 @@ func _run() -> void:
 	cafe._recipe_book.close()
 
 	# Day summary with the diary, and the journal page.
-	gs.day_log = {"tips": 2, "guests": ["Sora"], "stories": []}
+	gs.day_log = {"tips": 2, "guests": ["Sophie"], "stories": []}
 	cafe._day_summary.open()
 	await _frames(3)
 	_check(_find_text(cafe._day_summary.body, "Suzanne's journal"), "day summary shows Suzanne's journal")

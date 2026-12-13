@@ -142,8 +142,8 @@
 		},
 		{
 			"id": "sora",
-			"name": "Sora Kimura",
-			"short_name": "Sora",
+			"name": "Sophie Laurent",
+			"short_name": "Sophie",
 			"age": 19,
 			"personality": "First-year university student, nervous about exams and living alone for the first time.",
 			"favorite_drinks": [
@@ -353,8 +353,8 @@
 		},
 		{
 			"id": "yuna",
-			"name": "Yuna Park",
-			"short_name": "Yuna",
+			"name": "Isabelle Rose",
+			"short_name": "Isabelle",
 			"age": 33,
 			"personality": "A night-shift nurse who finds her calm in small, quiet routines.",
 			"favorite_drinks": [
@@ -495,8 +495,8 @@
 		},
 		{
 			"id": "hana",
-			"name": "Hana Mori",
-			"short_name": "Hana",
+			"name": "Emilia Rose",
+			"short_name": "Emilia",
 			"age": 26,
 			"personality": "A junior copywriter at an advertising agency who lives on iced coffee and deadlines, and hasn't taken a real lunch break in a year. She used to write poems.",
 			"first_day": 3,
@@ -647,10 +647,10 @@
 		},
 		{
 			"id": "mei",
-			"name": "Mei Ogawa",
-			"short_name": "Mei",
+			"name": "Luna Sinclair",
+			"short_name": "Luna",
 			"age": 25,
-			"personality": "A primary-school teacher on a slow, happy Saturday date with Kai. Teases him constantly; laughs with her whole face.",
+			"personality": "A primary-school teacher on a slow, happy Saturday date with Ethan. Teases him constantly; laughs with her whole face.",
 			"couple": {
 				"partner": "kai",
 				"lead": true
@@ -693,7 +693,7 @@
 					"We're back! He planned this, he just won't admit it.",
 					"Hello again! I've been craving your cakes all week.",
 					"Hi! Same table? We're creatures of habit now.",
-					"Hello! Kai said 'just a quick coffee'. We'll be here two hours."
+					"Hello! Ethan said 'just a quick coffee'. We'll be here two hours."
 				],
 				"order": [
 					"Could I have {order}, please?",
@@ -704,12 +704,12 @@
 					"Ooh - {order}, please. It's a treat day."
 				],
 				"served": [
-					"Oh, it's so pretty. Kai, look. Don't eat it yet.",
+					"Oh, it's so pretty. Ethan, look. Don't eat it yet.",
 					"Thank you! Photo first. Then sharing. Maybe.",
-					"Kai, look! It's so cute I could cry.",
+					"Ethan, look! It's so cute I could cry.",
 					"Thank you! I'm going to tell my whole class about this place.",
 					"Oh, it smells like a holiday.",
-					"Thank you! He's already eyeing it. Back off, Kai."
+					"Thank you! He's already eyeing it. Back off, Ethan."
 				],
 				"thanks": [
 					"Thank you - this was the best part of our day.",
@@ -759,10 +759,10 @@
 		},
 		{
 			"id": "kai",
-			"name": "Kai Ishida",
-			"short_name": "Kai",
+			"name": "Ethan Carter",
+			"short_name": "Ethan",
 			"age": 26,
-			"personality": "A quiet bicycle mechanic who plans every date in a notebook and still gets nervous ordering in front of Mei.",
+			"personality": "A quiet bicycle mechanic who plans every date in a notebook and still gets nervous ordering in front of Luna.",
 			"couple": {
 				"partner": "mei",
 				"lead": false

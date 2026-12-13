@@ -45,7 +45,7 @@
 		{"id": "umbrella_stand", "name": "Umbrella Stand", "category": "extras", "price": 25, "charm": 1, "placement": "floor", "kind": "umbrella_stand", "size": [60, 130], "requires": {"day": 4}, "unlock_hint": "Unlocks on day 4."},
 		{"id": "specials_easel", "name": "Specials Easel", "category": "extras", "price": 45, "charm": 2, "placement": "floor", "kind": "easel", "size": [110, 190], "requires": {"reputation": 2.0}, "unlock_hint": "Unlocks at 2 stars."},
 		{"id": "margaret_tea_tin", "name": "Margaret's Tea Tin", "category": "gifts", "price": 0, "charm": 4, "placement": "surface", "kind": "tea_tin", "size": [56, 70], "gift": true},
-		{"id": "hana_paper_cranes", "name": "Hana's Paper Cranes", "category": "gifts", "price": 0, "charm": 3, "placement": "wall", "kind": "paper_cranes", "size": [190, 110], "gift": true},
+		{"id": "hana_paper_cranes", "name": "Emilia's Paper Cranes", "category": "gifts", "price": 0, "charm": 3, "placement": "wall", "kind": "paper_cranes", "size": [190, 110], "gift": true},
 		{"id": "theo_book_stack", "name": "Theo's Secondhand Books", "category": "gifts", "price": 0, "charm": 3, "placement": "surface", "kind": "book_stack", "size": [104, 76], "gift": true}
 	],
 	"styles": {

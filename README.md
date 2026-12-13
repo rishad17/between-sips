@@ -211,7 +211,7 @@ The story was reworked on 2026-12-12 around Suzanne, with a new 9-milestone road
 6. ✅ Suzanne's story and journal: memories, keepsakes, family recipes, nightly diary
 7. ✅ Café customization: unlockable furniture, gifts, mini-game upgrades
 8. ✅ Atmosphere: passers-by, sunbeams, Hazel, music that follows the day
-9. ✅ Progression and polish: Hana and Theo (6 chapters), 2 recipes, special days, queued announcements, balance, tests, export
+9. ✅ Progression and polish: Emilia and Theo (6 chapters), 2 recipes, special days, queued announcements, balance, tests, export
 
 **The original roadmap** (before the rework). Its systems are still in use:
 

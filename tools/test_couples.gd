@@ -49,7 +49,7 @@ func _run() -> void:
 
 	# A couple arrives (asking for the partner brings the lead too).
 	var lead = manager.spawn_customer("kai")
-	_check(lead != null and lead.customer_id == "mei", "asking for Kai brings Mei and Kai (lead %s)" % (lead.customer_id if lead else "-"))
+	_check(lead != null and lead.customer_id == "mei", "asking for Ethan brings Luna and Ethan (lead %s)" % (lead.customer_id if lead else "-"))
 	var partner = lead.partner
 	_check(partner != null and partner.customer_id == "kai" and partner.partner == lead, "partners know each other")
 	_check(lead.seat.table == partner.seat.table, "same table (%s)" % lead.seat.table)
@@ -78,10 +78,10 @@ func _run() -> void:
 	await _frames(2)
 	_check(lead._speech_timer > 0.0, "the couple chats (\"%s\")" % lead._speech)
 
-	# Mei finishes first: she pays but waits for Kai; then they leave together.
+	# Luna finishes first: she pays but waits for Ethan; then they leave together.
 	lead._timer = 0.0
 	await _wait_for(func() -> bool: return lead.waiting_for_partner, 10.0)
-	_check(lead.waiting_for_partner and lead.state == lead.State.PAYING, "Mei waits at the table for Kai")
+	_check(lead.waiting_for_partner and lead.state == lead.State.PAYING, "Luna waits at the table for Ethan")
 	partner._timer = 0.0
 	await _wait_for(func() -> bool: return lead.state == lead.State.LEAVING and partner.state == partner.State.LEAVING, 10.0)
 	_check(lead.state == lead.State.LEAVING and partner.state == partner.State.LEAVING, "they leave together")

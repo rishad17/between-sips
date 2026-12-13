@@ -143,9 +143,9 @@ S["daniel"] = [
 
 S["sora"] = [
     ch("sora_1", "First Winter Alone", "loneliness", 1,
-       "Sora is a first-year student living alone for the first time. The quiet in her apartment is louder than she expected.",
+       "Sophie is a first-year student living alone for the first time. The quiet in her apartment is louder than she expected.",
        {"start": {"say": [
-           ["n", "Sora's notes are spread across the table, but she hasn't turned a page in a while."],
+           ["n", "Sophie's notes are spread across the table, but she hasn't turned a page in a while."],
            ["c", "Sorry, I'm fine! It's just... my mum called. She asked if I'm eating properly and I said yes.", "embarrassed"],
            ["c", "I had instant noodles three times yesterday.", "embarrassed"],
            ["c", "It's weird. I wanted to live alone so badly. Now the apartment is so quiet I leave the TV on just to hear voices.", "sad"]],
@@ -158,7 +158,7 @@ S["sora"] = [
         "noodles": {"say": [["c", "Ha! It IS a lifestyle. A sad, salty lifestyle.", "happy"], ["c", "Thank you. I needed to laugh about it instead of feeling bad.", "happy"]], "next": "end"},
         "end": {"say": [["n", "She picks up her pen again. This time, the page turns."]]}}),
     ch("sora_2", "The Study Group", "friendship", 2,
-       "A classmate invited Sora to a study group. She was scared of being the outsider, but she said yes.",
+       "A classmate invited Sophie to a study group. She was scared of being the outsider, but she said yes.",
        {"start": {"say": [
            ["c", "So... a girl from my statistics class invited me to a study group. On Friday.", "embarrassed"],
            ["c", "I said maybe. Which in my language means 'I will panic about this for four days'.", "embarrassed"],
@@ -170,9 +170,9 @@ S["sora"] = [
         "cookies": {"say": [["c", "Oh, that's devious. I love it. Can I get some to take with me on Friday?", "happy"], ["c", "Bribery-based friendship. My mum would be proud.", "happy"]], "next": "end"},
         "end": {"say": [["c", "Okay. I'm texting her 'yes' before I lose my nerve.", "surprised"], ["c", "...Sent!", "happy"]]}}),
     ch("sora_3", "Grandma's Recipe", "growth", 4,
-       "Sora found her people. She shared her grandmother's blueberry muffin recipe with the café.",
+       "Sophie found her people. She shared her grandmother's blueberry muffin recipe with the café.",
        {"start": {"say": [
-           ["n", "Sora arrives with two other students, all three laughing about something from class."],
+           ["n", "Sophie arrives with two other students, all three laughing about something from class."],
            ["c", "These are my friends! From the study group! ...Wow, it's so strange to say that out loud.", "happy"]],
            "branch": [{"flag": "sora_cookies", "next": "cookies"}], "next": "recipe"},
         "cookies": {"say": [["c", "The cookies worked, by the way. Mostly they just liked me, I think. But the cookies didn't hurt.", "happy"]], "next": "recipe"},
@@ -185,7 +185,7 @@ S["sora"] = [
         "bake": {"say": [["c", "Use real blueberries. Grandma will know if you don't. Somehow.", "happy"]], "next": "end"},
         "proud": {"say": [["c", "...Don't make me cry in front of my new friends.", "embarrassed"], ["c", "But yeah. I think she would be.", "happy"]], "next": "end"},
         "end": {"say": [["n", "Her friends wave her back to the table. She goes, still smiling."]]}},
-       {"unlock_recipe": "muffin", "ingredients": {"muffins": 6}, "message": "Sora shared her grandmother's recipe - Muffins are on the menu (+6 servings)!"}),
+       {"unlock_recipe": "muffin", "ingredients": {"muffins": 6}, "message": "Sophie shared her grandmother's recipe - Muffins are on the menu (+6 servings)!"}),
 ]
 
 S["eleanor"] = [
@@ -286,7 +286,7 @@ S["ren"] = [
 
 S["yuna"] = [
     ch("yuna_1", "Quiet Hours", "happiness", 1,
-       "Yuna is a night-shift nurse. Her good days are small and quiet, and they end with a warm cup.",
+       "Isabelle is a night-shift nurse. Her good days are small and quiet, and they end with a warm cup.",
        {"start": {"say": [
            ["c", "People always ask whether night shifts are hard. They are. But they're also... peaceful, in a strange way.", "thoughtful"],
            ["c", "Three in the morning, the ward is quiet. Someone needs water, someone can't sleep, someone just wants to talk.", "thoughtful"],
@@ -298,7 +298,7 @@ S["yuna"] = [
         "care": {"say": [["c", "...That's a good question. Mostly me. Sometimes this cup.", "thoughtful"], ["c", "I'm working on the rest."]], "next": "end"},
         "end": {"say": [["n", "She closes her eyes for a moment, holding the warm cup in both hands."]]}}),
     ch("yuna_2", "Someone Kind", "love", 2,
-       "A kind paramedic named Kenji asked Yuna to breakfast. She is better at caring for others than at being cared for.",
+       "A kind paramedic named Kenji asked Isabelle to breakfast. She is better at caring for others than at being cared for.",
        {"start": {"say": [
            ["c", "Can I tell you something slightly embarrassing?", "embarrassed"],
            ["c", "There's a paramedic who brings patients in on Tuesdays. Kenji. He always remembers everyone's names. Even the patients'.", "embarrassed"],
@@ -315,8 +315,8 @@ S["yuna"] = [
         "slow": {"say": [["c", "Thank you. Everyone keeps saying 'just go for it'. It's nice to hear I'm allowed to be slow.", "happy"]], "next": "end"},
         "end": {"say": [["c", "Okay. I'm going to check my schedule. For real this time.", "happy"]]}}),
     ch("yuna_3", "Day Off", "love", 4,
-       "Yuna and Kenji are seeing each other. She brought the café matcha from a trip to the tea fields.",
-       {"start": {"say": [["n", "For the first time, Yuna comes in on her day off - hair down, no scrubs."]],
+       "Isabelle and Kenji are seeing each other. She brought the café matcha from a trip to the tea fields.",
+       {"start": {"say": [["n", "For the first time, Isabelle comes in on her day off - hair down, no scrubs."]],
                   "branch": [{"flag": "yuna_here", "next": "visited"}], "next": "breakfast"},
         "visited": {"say": [["c", "So... he loved this place. Ordered two pastries and apologised to the cat for blocking her view. He passed.", "happy"]], "next": "kind"},
         "breakfast": {"say": [["c", "We had breakfast. And then lunch, somehow. Then we walked for so long my feet hurt.", "happy"]], "next": "kind"},
@@ -330,7 +330,7 @@ S["yuna"] = [
         "happy": {"say": [["c", "Me too. It's strange. I didn't know I had room for this much happy.", "happy"]], "next": "end"},
         "keeper": {"say": [["c", "Right? I told him that's basically a proposal in my family. He went very red.", "happy"]], "next": "end"},
         "end": {"say": [["c", "Make yourself something warm sometime. You take care of everyone too, you know.", "happy"]]}},
-       {"ingredients": {"matcha": 6}, "message": "Yuna brought you matcha from the tea fields (+6 Matcha). Learn the Matcha Latte in the Recipe Book!"}),
+       {"ingredients": {"matcha": 6}, "message": "Isabelle brought you matcha from the tea fields (+6 Matcha). Learn the Matcha Latte in the Recipe Book!"}),
 ]
 
 # Walter (76) comes in every afternoon at two. His chapters start by themselves
@@ -428,21 +428,21 @@ S["walter"] = [
 ]
 
 
-# Hana (26), the young office worker (master prompt concept). From day 3.
+# Emilia (26), the young office worker (master prompt concept). From day 3.
 # Theme: burnout, and letting yourself rest. Her arc also lets Suzanne say
 # whether the café is her parents' dream, or hers.
 S["hana"] = [
     ch("hana_1", "Five Minutes", "burnout", 0,
-       "Hana is a junior copywriter at an advertising agency. She orders to go, drinks it here, and calls it a five-minute break. It is never five minutes, and it is never a break.",
+       "Emilia is a junior copywriter at an advertising agency. She orders to go, drinks it here, and calls it a five-minute break. It is never five minutes, and it is never a break.",
        {"start": {"say": [
-           ["n", "Hana's laptop is open before her coat is off. Her phone buzzes against the table, then buzzes again."],
+           ["n", "Emilia's laptop is open before her coat is off. Her phone buzzes against the table, then buzzes again."],
            ["c", "Sorry, sorry. Five minutes. I just need to answer... eleven emails.", "embarrassed"],
            ["c", "It's a yoghurt campaign. Everybody is very, very passionate about the yoghurt.", "thoughtful"],
            ["n", "She takes a sip, and for half a second her shoulders forget to be up by her ears."]],
            "choices": [
-               opt("Five minutes is a whole break, if you let it be one.", "break", "You told Hana five minutes can be a real break. She closed the laptop. Halfway.", "hana_break"),
-               opt("Yoghurt? What do you actually write?", "work", "Hana writes slogans for a living. She used to write poems, before the deadlines.", "hana_work"),
-               opt("Want me to keep your phone behind the counter?", "phone", "You offered to guard Hana's phone. She laughed - and then actually handed it over.", "hana_phone")]},
+               opt("Five minutes is a whole break, if you let it be one.", "break", "You told Emilia five minutes can be a real break. She closed the laptop. Halfway.", "hana_break"),
+               opt("Yoghurt? What do you actually write?", "work", "Emilia writes slogans for a living. She used to write poems, before the deadlines.", "hana_work"),
+               opt("Want me to keep your phone behind the counter?", "phone", "You offered to guard Emilia's phone. She laughed - and then actually handed it over.", "hana_phone")]},
         "break": {"say": [
             ["c", "If I let it be one.", "thoughtful"],
             ["n", "She looks at the laptop. Then, slowly, she pushes the lid down until only a sliver of light shows."],
@@ -457,9 +457,9 @@ S["hana"] = [
             ["c", "If my manager calls, I've been kidnapped. By a very nice café.", "happy"]], "next": "end"},
         "end": {"say": [["n", "Her five minutes become eleven. She leaves a little lighter, and nearly forgets her coat."]]}}),
     ch("hana_2", "Something Creamy", "rediscovery", 2,
-       "Hana was stuck on a slogan, so you looked at the chalkboard together. Suzanne's mum used to write it every morning: 'a good sign is a small poem.'",
+       "Emilia was stuck on a slogan, so you looked at the chalkboard together. Suzanne's mum used to write it every morning: 'a good sign is a small poem.'",
        {"start": {"say": [
-           ["n", "Hana arrives with a notebook instead of a laptop. Every line on the open page is crossed out."]],
+           ["n", "Emilia arrives with a notebook instead of a laptop. Every line on the open page is crossed out."]],
            "branch": [{"flag": "hana_work", "next": "poems"}, {"flag": "hana_phone", "next": "phone"}], "next": "plain"},
         "poems": {"say": [["c", "You asked what I actually write, last time. Nobody's asked me that in about three years. I went home and found my old poems.", "thoughtful"]], "next": "stuck"},
         "phone": {"say": [["c", "My phone's in my bag. On silent. On purpose! I'm practising.", "happy"]], "next": "stuck"},
@@ -469,9 +469,9 @@ S["hana"] = [
             ["c", "How do you do it? Your chalkboard is different every day, and it's always... nice. It makes me want to come in.", "thoughtful"],
             ["you", "That's my mum's rule, really. She wrote it every morning. She said a good sign is a small poem.", "nostalgic"]],
             "choices": [
-                opt("Write it like a poem, then. Not about yoghurt - about mornings.", "poem", "You told Hana to write the slogan like a small poem. She filled a whole page.", "hana_poem"),
-                opt("Maybe step away from it. The words come back when you stop chasing them.", "rest", "You told Hana to stop chasing the words. She ordered a muffin and didn't write anything at all.", "hana_rest"),
-                opt("Mum used to say the best signs sound like someone talking to you.", "mum", "Your mum's chalkboard rule helped Hana with her slogan. It felt good to say her words out loud.", friendship=1.0)]},
+                opt("Write it like a poem, then. Not about yoghurt - about mornings.", "poem", "You told Emilia to write the slogan like a small poem. She filled a whole page.", "hana_poem"),
+                opt("Maybe step away from it. The words come back when you stop chasing them.", "rest", "You told Emilia to stop chasing the words. She ordered a muffin and didn't write anything at all.", "hana_rest"),
+                opt("Mum used to say the best signs sound like someone talking to you.", "mum", "Your mum's chalkboard rule helped Emilia with her slogan. It felt good to say her words out loud.", friendship=1.0)]},
         "poem": {"say": [
             ["c", "About mornings...", "thoughtful"],
             ["n", "She writes. Crosses nothing out. Writes again."],
@@ -486,9 +486,9 @@ S["hana"] = [
             ["you", "She'd have hated it. She'd have written about the weather on every single ad.", "laughing"]], "next": "end"},
         "end": {"say": [["c", "Thank you, Suzanne. Really. And tell your chalkboard it's my favourite writer in town.", "happy"]]}}),
     ch("hana_3", "Lunch Break", "healing", 4,
-       "Hana took a real lunch break - a whole hour, no laptop. She asked what Suzanne would do if she didn't run the café. She left a string of paper cranes, folded from old receipts.",
+       "Emilia took a real lunch break - a whole hour, no laptop. She asked what Suzanne would do if she didn't run the café. She left a string of paper cranes, folded from old receipts.",
        {"start": {"say": [
-           ["n", "It's lunchtime. Hana sits down with no laptop, no notebook - just a pile of old receipts she is folding into tiny paper cranes."],
+           ["n", "It's lunchtime. Emilia sits down with no laptop, no notebook - just a pile of old receipts she is folding into tiny paper cranes."],
            ["c", "I took a lunch break. A whole one. Sixty minutes. My team thinks I'm sick.", "happy"]],
            "branch": [{"flag": "hana_poem", "next": "slogan"}, {"flag": "hana_rest", "next": "slogan"}], "next": "ask"},
         "slogan": {"say": [["c", "Oh - and the yoghurt people loved the new line. My manager asked where it came from. I said, 'a café'.", "happy"]], "next": "ask"},
@@ -496,8 +496,8 @@ S["hana"] = [
             ["c", "Can I ask you something? You're always here. Every time I come in, you're here.", "thoughtful"],
             ["c", "If you weren't running the café... what would you be doing?", "thoughtful"]],
             "choices": [
-                opt("This. I think I'd still choose this.", "choose", "Hana asked what you'd do if you didn't run the café. You said you'd still choose it. You meant it.", "suzene_chose_cafe"),
-                opt("I honestly don't know yet. I'm still finding out.", "unsure", "Hana asked what you'd do without the café. You said you're still finding out. That's allowed too.", friendship=0.5)]},
+                opt("This. I think I'd still choose this.", "choose", "Emilia asked what you'd do if you didn't run the café. You said you'd still choose it. You meant it.", "suzene_chose_cafe"),
+                opt("I honestly don't know yet. I'm still finding out.", "unsure", "Emilia asked what you'd do without the café. You said you're still finding out. That's allowed too.", friendship=0.5)]},
         "choose": {"say": [
             ["you", "It was my parents' dream first. For a long time I thought I was just... keeping it warm for them.", "thoughtful"],
             ["you", "But I like the mornings. I like the rain on the window. I like it when people stay longer than they meant to.", "gentle_smile"],
@@ -509,8 +509,8 @@ S["hana"] = [
             ["c", "Here. I made these. My gran taught me - she said you fold a crane when you're waiting for something to get better.", "embarrassed"],
             ["n", "She holds out a string of paper cranes, folded from receipts. One still says 'ICED AMERICANO' on its wing."],
             ["c", "I think it did get better. So they should live somewhere nice.", "happy"]], "next": "end"},
-        "end": {"say": [["n", "Hana stays the whole hour. When she leaves, she walks, instead of running."]]}},
-       {"decor": "hana_paper_cranes", "message": "Hana gave you a string of Paper Cranes. Hang them on the wall from Decorate (Gifts)."}),
+        "end": {"say": [["n", "Emilia stays the whole hour. When she leaves, she walks, instead of running."]]}},
+       {"decor": "hana_paper_cranes", "message": "Emilia gave you a string of Paper Cranes. Hang them on the wall from Decorate (Gifts)."}),
 ]
 
 # Theo (28), the heartbroken customer (master prompt concept). From day 5.

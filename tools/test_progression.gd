@@ -1,6 +1,6 @@
 extends SceneTree
 ## Milestone 9 (new roadmap): progression additions.
-##   new guests (Theo from day 2 - he is in the main story - and Hana from day 3), Theo's taste changing
+##   new guests (Theo from day 2 - he is in the main story - and Emilia from day 3), Theo's taste changing
 ##   through his story, their gifts, the two new recipes, special days
 ##   (which day, effects, once-only, mid-day storms, saving), the diary line
 ##   and the queued announcements.
@@ -41,7 +41,7 @@ func _run() -> void:
 		for i in 300:
 			seen[manager._choose_customer_id()] = true
 		_check(seen.has("hana") == check[1] and seen.has("theo") == check[2],
-				"day %d: Hana %s, Theo %s" % [check[0], "comes" if check[1] else "not yet", "comes" if check[2] else "not yet"])
+				"day %d: Emilia %s, Theo %s" % [check[0], "comes" if check[1] else "not yet", "comes" if check[2] else "not yet"])
 
 	# --- Theo finds his own drink ----------------------------------------------------------
 	_check(customers.get_favorite_drinks("theo") == ["matcha_latte", "latte"], "Theo starts out ordering Iris's drinks")
@@ -165,7 +165,7 @@ func _run() -> void:
 		cafe.add_child(piece)
 	await process_frame
 	await process_frame
-	_check(true, "Hana's paper cranes and Theo's books draw")
+	_check(true, "Emilia's paper cranes and Theo's books draw")
 
 	print("RESULT: %s" % ("PASS" if _failures.is_empty() else "FAIL - " + ", ".join(_failures)))
 	quit(0 if _failures.is_empty() else 1)

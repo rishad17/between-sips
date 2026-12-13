@@ -97,7 +97,7 @@ How often each guest expression is used in the stories (9 guests, 27 chapters): 
 - **Body language:** shoulders slightly slumped, a dry half-smile. He relaxes as the story goes on.
 - **Expressions to nail:** thoughtful (looking into his coffee), a rare genuine happy smile.
 
-### Sora Kimura (19): `assets/characters/sora/`
+### Sophie Laurent (19): `assets/characters/sora/`
 *First-year university student, nervous about exams and living alone for the first time.* Her story: homesickness, a first study group, her grandmother's muffin recipe. Themes: loneliness, friendship.
 - **Look:** chin-length chestnut bob (#7A4A2C) with a soft fringe; green eyes (#4A6A3A); youthful face, still clearly an adult.
 - **Outfit:** sage-green hoodie (#A9C19F) with a cream T-shirt underneath (#F2EFE6); slate-blue jeans (#4A5068); white sneakers. Tote bag full of textbooks, earbuds around her neck.
@@ -118,7 +118,7 @@ How often each guest expression is used in the stories (9 guests, 27 chapters): 
 - **Body language:** leans on things, rolls his shoulders, fast talker. Big grin when excited.
 - **Expressions to nail:** happy (grin), embarrassed ("don't laugh"), surprised.
 
-### Yuna Park (33): `assets/characters/yuna/`
+### Isabelle Rose (33): `assets/characters/yuna/`
 *A night-shift nurse who finds her calm in small, quiet routines.* Her story: quiet happiness, a slow and gentle romance with a paramedic. Themes: happiness, love.
 - **Look:** dark plum-brown hair (#4A2E3A) in a practical high ponytail with soft side strands; warm brown eyes; light skin, slight under-eye tiredness.
 - **Outfit:** light-blue scrubs (#9DB4D6) under a long cream cardigan (#F4EDE3); navy trousers; white nurse clogs. A lanyard with an ID card tucked away.
@@ -132,7 +132,7 @@ How often each guest expression is used in the stories (9 guests, 27 chapters): 
 - **Body language:** sits very straight, moves slowly and carefully, turns the cup handle to the left. Dry humour, kind eyes.
 - **Expressions to nail:** thoughtful (looking at the empty chair), happy (a small, warm smile), sad (quiet, not tearful), surprised.
 
-### Hana Mori (26): `assets/characters/hana/`
+### Emilia Rose (26): `assets/characters/hana/`
 *A junior copywriter at an advertising agency who lives on iced coffee and deadlines, and hasn't taken a real lunch break in a year.* Her story: burnout, the poems she used to write, a real lunch break, paper cranes folded from receipts. Themes: burnout, rediscovery. (Milestone 9: the "young office worker")
 - **Look:** a sleek black chin-length bob (#2B2028) with a straight fringe; dark brown eyes (#4A3A30); light skin (#F1D2BB); slightly tired eyes that brighten fast.
 - **Outfit:** off-white blouse (#E6E1D6) under a navy blazer, a navy pencil skirt (#3D4B66), dark tights, black flats. An office lanyard, a phone that is always in her hand, sometimes a laptop.
@@ -148,9 +148,9 @@ How often each guest expression is used in the stories (9 guests, 27 chapters): 
 
 ### Visiting couples (no story chapters): `mei`, `kai`, `june`, `harold`
 They come in together on some days, sit facing each other at a two-person table (side view), order, chat in little bubbles and leave together.
-- **Mei Ogawa (25)** and **Kai Ishida (26)**: a young couple on weekend dates.
-  - Mei: auburn hair (#5A2C24) in a low ponytail, oatmeal knit sweater (#E8CFB0) with a terracotta scarf (#C07A62), brown skirt.
-  - Kai: short black hair, mustard hoodie (#C98A4A) over a white T-shirt, jeans, white sneakers.
+- **Luna Sinclair (25)** and **Ethan Carter (26)**: a young couple on weekend dates.
+  - Luna: auburn hair (#5A2C24) in a low ponytail, oatmeal knit sweater (#E8CFB0) with a terracotta scarf (#C07A62), brown skirt.
+  - Ethan: short black hair, mustard hoodie (#C98A4A) over a white T-shirt, jeans, white sneakers.
 - **June (72)** and **Harold Bell (74)**: married 49 years.
   - June: soft white-lilac bob (#DDD6DF), round glasses, blue cardigan (#8FA7C4) with a brooch, grey skirt.
   - Harold: short combed white hair, sage knitted sweater (#7A8A6A) with a cream scarf, brown trousers.
@@ -169,7 +169,7 @@ These prompts are for image tools. If you use AI-generated images, remember the 
 **Character background sentence (paste at the end of every character prompt):**
 > Plain flat solid green background (#00B140), evenly lit, with no shadow on the ground and no other objects. The whole figure is visible with empty space around it. High resolution. No text.
 
-*Why green:* `tools/import_art.py` cuts the character out automatically, and pure green is a colour nobody in the cast wears. If your tool won't do green, plain white works for characters who don't wear white or cream. Suzanne, Mika and Yuna do, so use green for them.
+*Why green:* `tools/import_art.py` cuts the character out automatically, and pure green is a colour nobody in the cast wears. If your tool won't do green, plain white works for characters who don't wear white or cream. Suzanne, Mika and Isabelle do, so use green for them.
 
 **Suzanne, full body (the reference image; do this first and reuse it for every later image):**
 > [style sentence] Full-body character reference of Suzanne, a 24-year-old café owner. Very dark chocolate-brown long hair in a loose low messy bun with soft strands framing her face and a side-swept fringe, two small brass hairpins on the left side. Warm amber-hazel calm eyes, light freckles, faint kind smile. Cream button-up blouse with sleeves rolled to the elbows, muted olive-green linen apron with a small embroidered coffee cup on the pocket, dark brown midi skirt, dark brown flat shoes, an old leather wristwatch slightly too big on her left wrist. Standing, turned slightly to the right, hands loosely together in front of the apron. [background sentence]

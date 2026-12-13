@@ -600,13 +600,13 @@
 				"requires": {
 					"visits": 1
 				},
-				"journal": "Sora is a first-year student living alone for the first time. The quiet in her apartment is louder than she expected.",
+				"journal": "Sophie is a first-year student living alone for the first time. The quiet in her apartment is louder than she expected.",
 				"nodes": {
 					"start": {
 						"say": [
 							[
 								"n",
-								"Sora's notes are spread across the table, but she hasn't turned a page in a while."
+								"Sophie's notes are spread across the table, but she hasn't turned a page in a while."
 							],
 							[
 								"c",
@@ -705,7 +705,7 @@
 				"requires": {
 					"visits": 2
 				},
-				"journal": "A classmate invited Sora to a study group. She was scared of being the outsider, but she said yes.",
+				"journal": "A classmate invited Sophie to a study group. She was scared of being the outsider, but she said yes.",
 				"nodes": {
 					"start": {
 						"say": [
@@ -793,13 +793,13 @@
 				"requires": {
 					"visits": 4
 				},
-				"journal": "Sora found her people. She shared her grandmother's blueberry muffin recipe with the café.",
+				"journal": "Sophie found her people. She shared her grandmother's blueberry muffin recipe with the café.",
 				"nodes": {
 					"start": {
 						"say": [
 							[
 								"n",
-								"Sora arrives with two other students, all three laughing about something from class."
+								"Sophie arrives with two other students, all three laughing about something from class."
 							],
 							[
 								"c",
@@ -890,7 +890,7 @@
 					"ingredients": {
 						"muffins": 6
 					},
-					"message": "Sora shared her grandmother's recipe - Muffins are on the menu (+6 servings)!"
+					"message": "Sophie shared her grandmother's recipe - Muffins are on the menu (+6 servings)!"
 				}
 			}
 		],
@@ -1482,7 +1482,7 @@
 				"requires": {
 					"visits": 1
 				},
-				"journal": "Yuna is a night-shift nurse. Her good days are small and quiet, and they end with a warm cup.",
+				"journal": "Isabelle is a night-shift nurse. Her good days are small and quiet, and they end with a warm cup.",
 				"nodes": {
 					"start": {
 						"say": [
@@ -1558,7 +1558,7 @@
 				"requires": {
 					"visits": 2
 				},
-				"journal": "A kind paramedic named Kenji asked Yuna to breakfast. She is better at caring for others than at being cared for.",
+				"journal": "A kind paramedic named Kenji asked Isabelle to breakfast. She is better at caring for others than at being cared for.",
 				"nodes": {
 					"start": {
 						"say": [
@@ -1672,13 +1672,13 @@
 				"requires": {
 					"visits": 4
 				},
-				"journal": "Yuna and Kenji are seeing each other. She brought the café matcha from a trip to the tea fields.",
+				"journal": "Isabelle and Kenji are seeing each other. She brought the café matcha from a trip to the tea fields.",
 				"nodes": {
 					"start": {
 						"say": [
 							[
 								"n",
-								"For the first time, Yuna comes in on her day off - hair down, no scrubs."
+								"For the first time, Isabelle comes in on her day off - hair down, no scrubs."
 							]
 						],
 						"branch": [
@@ -1773,7 +1773,7 @@
 					"ingredients": {
 						"matcha": 6
 					},
-					"message": "Yuna brought you matcha from the tea fields (+6 Matcha). Learn the Matcha Latte in the Recipe Book!"
+					"message": "Isabelle brought you matcha from the tea fields (+6 Matcha). Learn the Matcha Latte in the Recipe Book!"
 				}
 			}
 		],
@@ -2238,13 +2238,13 @@
 				"requires": {
 					"visits": 0
 				},
-				"journal": "Hana is a junior copywriter at an advertising agency. She orders to go, drinks it here, and calls it a five-minute break. It is never five minutes, and it is never a break.",
+				"journal": "Emilia is a junior copywriter at an advertising agency. She orders to go, drinks it here, and calls it a five-minute break. It is never five minutes, and it is never a break.",
 				"nodes": {
 					"start": {
 						"say": [
 							[
 								"n",
-								"Hana's laptop is open before her coat is off. Her phone buzzes against the table, then buzzes again."
+								"Emilia's laptop is open before her coat is off. Her phone buzzes against the table, then buzzes again."
 							],
 							[
 								"c",
@@ -2265,21 +2265,21 @@
 							{
 								"text": "Five minutes is a whole break, if you let it be one.",
 								"next": "break",
-								"note": "You told Hana five minutes can be a real break. She closed the laptop. Halfway.",
+								"note": "You told Emilia five minutes can be a real break. She closed the laptop. Halfway.",
 								"flag": "hana_break",
 								"friendship": 0.5
 							},
 							{
 								"text": "Yoghurt? What do you actually write?",
 								"next": "work",
-								"note": "Hana writes slogans for a living. She used to write poems, before the deadlines.",
+								"note": "Emilia writes slogans for a living. She used to write poems, before the deadlines.",
 								"flag": "hana_work",
 								"friendship": 0.5
 							},
 							{
 								"text": "Want me to keep your phone behind the counter?",
 								"next": "phone",
-								"note": "You offered to guard Hana's phone. She laughed - and then actually handed it over.",
+								"note": "You offered to guard Emilia's phone. She laughed - and then actually handed it over.",
 								"flag": "hana_phone",
 								"friendship": 0.5
 							}
@@ -2360,13 +2360,13 @@
 				"requires": {
 					"visits": 2
 				},
-				"journal": "Hana was stuck on a slogan, so you looked at the chalkboard together. Suzanne's mum used to write it every morning: 'a good sign is a small poem.'",
+				"journal": "Emilia was stuck on a slogan, so you looked at the chalkboard together. Suzanne's mum used to write it every morning: 'a good sign is a small poem.'",
 				"nodes": {
 					"start": {
 						"say": [
 							[
 								"n",
-								"Hana arrives with a notebook instead of a laptop. Every line on the open page is crossed out."
+								"Emilia arrives with a notebook instead of a laptop. Every line on the open page is crossed out."
 							]
 						],
 						"branch": [
@@ -2433,21 +2433,21 @@
 							{
 								"text": "Write it like a poem, then. Not about yoghurt - about mornings.",
 								"next": "poem",
-								"note": "You told Hana to write the slogan like a small poem. She filled a whole page.",
+								"note": "You told Emilia to write the slogan like a small poem. She filled a whole page.",
 								"flag": "hana_poem",
 								"friendship": 0.5
 							},
 							{
 								"text": "Maybe step away from it. The words come back when you stop chasing them.",
 								"next": "rest",
-								"note": "You told Hana to stop chasing the words. She ordered a muffin and didn't write anything at all.",
+								"note": "You told Emilia to stop chasing the words. She ordered a muffin and didn't write anything at all.",
 								"flag": "hana_rest",
 								"friendship": 0.5
 							},
 							{
 								"text": "Mum used to say the best signs sound like someone talking to you.",
 								"next": "mum",
-								"note": "Your mum's chalkboard rule helped Hana with her slogan. It felt good to say her words out loud.",
+								"note": "Your mum's chalkboard rule helped Emilia with her slogan. It felt good to say her words out loud.",
 								"friendship": 1.0
 							}
 						]
@@ -2528,13 +2528,13 @@
 				"requires": {
 					"visits": 4
 				},
-				"journal": "Hana took a real lunch break - a whole hour, no laptop. She asked what Suzanne would do if she didn't run the café. She left a string of paper cranes, folded from old receipts.",
+				"journal": "Emilia took a real lunch break - a whole hour, no laptop. She asked what Suzanne would do if she didn't run the café. She left a string of paper cranes, folded from old receipts.",
 				"nodes": {
 					"start": {
 						"say": [
 							[
 								"n",
-								"It's lunchtime. Hana sits down with no laptop, no notebook - just a pile of old receipts she is folding into tiny paper cranes."
+								"It's lunchtime. Emilia sits down with no laptop, no notebook - just a pile of old receipts she is folding into tiny paper cranes."
 							],
 							[
 								"c",
@@ -2581,14 +2581,14 @@
 							{
 								"text": "This. I think I'd still choose this.",
 								"next": "choose",
-								"note": "Hana asked what you'd do if you didn't run the café. You said you'd still choose it. You meant it.",
+								"note": "Emilia asked what you'd do if you didn't run the café. You said you'd still choose it. You meant it.",
 								"flag": "suzene_chose_cafe",
 								"friendship": 0.5
 							},
 							{
 								"text": "I honestly don't know yet. I'm still finding out.",
 								"next": "unsure",
-								"note": "Hana asked what you'd do without the café. You said you're still finding out. That's allowed too.",
+								"note": "Emilia asked what you'd do without the café. You said you're still finding out. That's allowed too.",
 								"friendship": 0.5
 							}
 						]
@@ -2651,14 +2651,14 @@
 						"say": [
 							[
 								"n",
-								"Hana stays the whole hour. When she leaves, she walks, instead of running."
+								"Emilia stays the whole hour. When she leaves, she walks, instead of running."
 							]
 						]
 					}
 				},
 				"reward": {
 					"decor": "hana_paper_cranes",
-					"message": "Hana gave you a string of Paper Cranes. Hang them on the wall from Decorate (Gifts)."
+					"message": "Emilia gave you a string of Paper Cranes. Hang them on the wall from Decorate (Gifts)."
 				}
 			}
 		],

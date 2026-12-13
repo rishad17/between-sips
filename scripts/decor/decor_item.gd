@@ -337,7 +337,7 @@ func _bunting() -> void:
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-9, 0), p + Vector2(9, 0), p + Vector2(0, 20)]), _c(colors[(i / 2) % colors.size()]))
 
 
-## Hana's gift: paper cranes folded from old receipts, hanging on a string.
+## Emilia's gift: paper cranes folded from old receipts, hanging on a string.
 func _paper_cranes() -> void:
 	draw_line(Vector2(-90, -100), Vector2(90, -100), _c(Color("8a6a4a")), 2.0, true)
 	var paper := [Color("f6f1e6"), Color("efe6d2"), Color("f3ece0"), Color("e9dfca"), Color("f6f1e6")]

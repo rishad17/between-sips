@@ -62,7 +62,7 @@ func _run() -> void:
 	var a: int = customers.pick_index("mei", firsts)
 	game_state.day = 11
 	var b: int = customers.pick_index("mei", firsts)
-	_check(a != b, "Mei and Kai don't replay yesterday's conversation")
+	_check(a != b, "Luna and Ethan don't replay yesterday's conversation")
 	# The memory is saved.
 	var saved: Dictionary = customers.to_dict()
 	var remembered := int(saved.get("said", {}).get("mika", {}).size())
