@@ -26,7 +26,7 @@ You are **Suzanne**, a young woman running the small café her late parents drea
 
 ## How to play
 1. Guests walk in and Suzanne greets them. A golden **!** means they're ready: **click them** to hear their order.
-2. Click **Brew** (or the order's ticket at the top of the screen) and follow the recipe by clicking the right station tool. Some steps are small mini-games: stop the needle in the golden zone, **trace the latte art** pattern with the mouse, **stop the tea** when it has steeped long enough, take the pastry out of the oven at the right moment, or **cut a neat slice** of cake (stop the sweeping knife on the dotted line). Guests often ask for something small, like *extra hot*, *a leaf on top*, *nice and strong*, *a thin one* or *toasted*. The request shows on their ticket, and it adds a step or moves the target in the mini-game.
+2. Click **Brew** (or the order's ticket at the top of the screen) and follow the recipe by clicking the right station tool. Some steps are small mini-games: stop the needle in the golden zone, **trace the latte art** pattern with the mouse, **stop the tea** when it has steeped long enough, take the pastry out of the oven at the right moment, or **cut a neat slice** of cake (stop the sweeping knife on the dotted line). Guests often ask for something small, like *extra hot*, *a leaf on top*, *nice and strong*, *a thin one* or *toasted*. The request shows on their ticket, and it adds a step or moves the target in the mini-game. A perfect result earns a tip; if every mini-game for an item misses, the guest is **a little disappointed** (a let-down line, no smile, and no happy-guest tip).
    Time stands still while any conversation is on screen (the clock at the top dims), so take your time reading.
 3. When a guest's bubble turns green, **click them** (or press **Serve**). They enjoy it, pay and tip.
 4. A guest with a **rosy speech bubble** has something on their mind. Click them while they sit to hear the next chapter of their story and choose how to respond. Some guests (Walter, every afternoon) start talking on their own. Everything goes into the **Journal**.
@@ -137,6 +137,7 @@ set GODOT="D:\Godot_v4.4-stable_win64.exe\Godot_v4.4-stable_win64_console.exe"
 %GODOT% --headless --path . -s res://tools/test_decor.gd
 %GODOT% --headless --path . -s res://tools/test_m7.gd
 %GODOT% --headless --path . -s res://tools/test_minigames.gd
+%GODOT% --headless --path . -s res://tools/test_disappointed.gd
 %GODOT% --headless --path . -s res://tools/test_dialogue.gd
 %GODOT% --headless --path . -s res://tools/test_walter.gd
 %GODOT% --headless --path . -s res://tools/test_suzene_story.gd

@@ -9,7 +9,8 @@ var id := 0
 var customer: Node2D  ## The Customer who placed it.
 var customer_name := ""
 ## Each item: {"recipe_id": String, "request": String ("" or a RecipeDB
-## request id like "extra_hot"), "status": PENDING or READY, "perfect": bool}
+## request id like "extra_hot"), "status": PENDING or READY, "perfect": bool,
+## "missed": bool (a timing or mini-game step was attempted and none came out perfect)}
 var items: Array[Dictionary] = []
 
 
@@ -20,7 +21,7 @@ func _init(order_id: int, for_customer: Node2D, name: String, recipe_ids: Array,
 	customer_name = name
 	for i in recipe_ids.size():
 		var request: String = str(requests[i]) if i < requests.size() else ""
-		items.append({"recipe_id": recipe_ids[i], "request": request, "status": PENDING, "perfect": false})
+		items.append({"recipe_id": recipe_ids[i], "request": request, "status": PENDING, "perfect": false, "missed": false})
 
 
 ## "Latte (extra hot)"
@@ -55,6 +56,15 @@ func total_price() -> int:
 	for item in items:
 		total += RecipeDB.get_price(item.recipe_id)
 	return total
+
+
+## Items whose timing / mini-game steps all missed: the guest is a bit let down.
+func missed_count() -> int:
+	var count := 0
+	for item in items:
+		if item.get("missed", false):
+			count += 1
+	return count
 
 
 func perfect_count() -> int:

@@ -32,11 +32,12 @@ func get_pending_items() -> Array[Dictionary]:
 	return pending
 
 
-func complete_item(order: CafeOrder, index: int, perfect: bool) -> void:
+func complete_item(order: CafeOrder, index: int, perfect: bool, missed: bool = false) -> void:
 	if not orders.has(order) or index < 0 or index >= order.items.size():
 		return
 	order.items[index].status = CafeOrder.READY
 	order.items[index].perfect = perfect
+	order.items[index].missed = missed and not perfect
 	orders_changed.emit()
 
 

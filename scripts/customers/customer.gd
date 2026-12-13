@@ -31,6 +31,9 @@ var seat := {}
 var state: int = State.ENTERING
 var order: CafeOrder
 var wait_time := 0.0  ## Seconds since the order was placed.
+## How let down the guest is by a missed mini-game (0 = not at all).
+## Lowers their mood a little: no mood tip, a bit less reputation.
+var disappointment := 0.0
 var hovered := false
 var has_story := false  ## A story chapter is ready: shows a chat bubble.
 var chatting := false   ## In a conversation: the guest stays until it ends.
@@ -94,10 +97,14 @@ func start_waiting(new_order: CafeOrder) -> void:
 	state = State.WAITING
 
 
-## The order arrives at the table.
-func receive_order(drink_color: Color, has_drink: bool, has_food: bool) -> void:
+## The order arrives at the table. `missed` items (a mini-game that went
+## wrong) leave the guest a bit disappointed instead of beaming.
+func receive_order(drink_color: Color, has_drink: bool, has_food: bool, missed: int = 0) -> void:
 	state = State.ENJOYING
-	figure.happy = true
+	disappointment = minf(DISAPPOINTMENT_PER_MISS * missed, DISAPPOINTMENT_MAX)
+	figure.happy = missed == 0
+	if missed > 0:
+		_look_disappointed()
 	figure.holding_colors.drink = drink_color
 	figure.holding = "drink" if has_drink else "food"
 	if seat.has("table"):
@@ -109,10 +116,23 @@ func receive_order(drink_color: Color, has_drink: bool, has_food: bool) -> void:
 
 
 ## 1.0 = delighted; drops gently after a long wait, never below 0.4.
+## A missed mini-game takes a little more off.
 func get_mood() -> float:
 	# Comfy cushions (upgrade) make waiting easier: mood never drops below 0.7.
 	var lowest := 0.3 if DecorState.has_upgrade("comfy_cushions") else 0.6
-	return 1.0 - clampf((wait_time - 90.0) / 240.0, 0.0, lowest)
+	return maxf(1.0 - clampf((wait_time - 90.0) / 240.0, 0.0, lowest) - disappointment, 0.3)
+
+
+const DISAPPOINTMENT_PER_MISS := 0.15
+const DISAPPOINTMENT_MAX := 0.25
+const DISAPPOINTED_TIME := 4.0
+
+## A sad face for a few seconds, then back to normal.
+func _look_disappointed() -> void:
+	figure.set_expression("sad")
+	await get_tree().create_timer(DISAPPOINTED_TIME).timeout
+	if is_instance_valid(figure) and figure.expression == "sad":
+		figure.set_expression("neutral")
 
 
 func is_interactive() -> bool:

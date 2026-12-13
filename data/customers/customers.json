@@ -67,7 +67,11 @@
 					"rainy": "The rain makes everything look like a painting, don't you think?",
 					"heavy_rain": "I got completely soaked... worth it, though.",
 					"sunny": "Such a bright day! I almost stayed outside to draw."
-				}
+				},
+				"served_missed": [
+					"Oh... it's a little wobbly. That's okay, I'll draw it the way it should look.",
+					"Hm, not quite like last time. Still warm, though. Thanks."
+				]
 			}
 		},
 		{
@@ -137,7 +141,11 @@
 					"rainy": "Forgot my umbrella. Story of my week.",
 					"heavy_rain": "I'll wait out the storm here, if that's alright.",
 					"sunny": "Nice day. Spent all of it under fluorescent lights, of course."
-				}
+				},
+				"served_missed": [
+					"Hm. It's... fine. Long day for both of us, I think.",
+					"Thanks. Not your best, but I'm not judging. Not today."
+				]
 			}
 		},
 		{
@@ -207,7 +215,11 @@
 					"rainy": "I like studying when it rains. It feels like the world is pausing.",
 					"heavy_rain": "My shoes are full of water. Is that... normal for this city?",
 					"sunny": "Everyone's outside having fun and I'm here with flashcards. Ha..."
-				}
+				},
+				"served_missed": [
+					"Oh! It's, um... it's fine! Really. Thank you.",
+					"It looks a bit different from the picture... but that's okay!"
+				]
 			}
 		},
 		{
@@ -277,7 +289,11 @@
 					"rainy": "Rain always reminds me of Chopin. Very fitting for tea.",
 					"heavy_rain": "My, what a storm. Perfect weather for staying in.",
 					"sunny": "Such a bright day. My garden will be thrilled."
-				}
+				},
+				"served_missed": [
+					"Oh. Not quite like usual, dear. Never mind - we all have off days.",
+					"A little rushed, I think. Still, it's warm, and that's what counts."
+				]
 			}
 		},
 		{
@@ -348,7 +364,11 @@
 					"rainy": "Rain means fewer customers at the restaurant. Lucky me, early break.",
 					"heavy_rain": "Kitchen flooded a little. Not my problem tonight.",
 					"sunny": "Patio was packed all day. Never seen so many sandwiches."
-				}
+				},
+				"served_missed": [
+					"Hm. Bit off today, chef. Happens to the best of us.",
+					"Not your best plate. I've sent out worse on a double shift, though."
+				]
 			}
 		},
 		{
@@ -418,7 +438,11 @@
 					"rainy": "Rainy nights are always busy at the ER. I'm stocking up on calm.",
 					"heavy_rain": "Drive safe tonight, okay? I'll see the ones who don't.",
 					"sunny": "I slept through the sunshine again. Night shift life."
-				}
+				},
+				"served_missed": [
+					"Oh. It's... a little different. That's alright. Thank you.",
+					"Mm. Not quite the usual. I'll take it anyway."
+				]
 			}
 		},
 		{
@@ -489,7 +513,11 @@
 					"heavy_rain": "My umbrella has seen better decades.",
 					"sunny": "Sunshine at two. She'd have marched me to the park by now.",
 					"snowy": "Snow! I walked slowly. Clockmakers are patient people."
-				}
+				},
+				"served_missed": [
+					"Hm. A touch off the mark today, my dear. Even good clocks run slow sometimes.",
+					"Not quite how Margaret liked it. Never mind. Thank you."
+				]
 			},
 			"favorite_chance": 1.0
 		},
@@ -563,7 +591,11 @@
 					"heavy_rain": "I ran here from the office. Through that. Worth it.",
 					"sunny": "It's sunny and I've been inside since seven. That's a crime, isn't it?",
 					"snowy": "Snow! Everyone at work is pretending not to look out the window."
-				}
+				},
+				"served_missed": [
+					"Oh. It's... a draft, maybe? That's fine. I know all about drafts.",
+					"Hm, not quite what I pictured. Still caffeine, though. Thank you."
+				]
 			}
 		},
 		{
@@ -642,7 +674,11 @@
 					"heavy_rain": "Nobody's buying books in this. Nobody's out at all.",
 					"sunny": "Sunny. Everyone's in the park in pairs. I'm hiding in here.",
 					"snowy": "Snow always makes the city sound like it's holding its breath."
-				}
+				},
+				"served_missed": [
+					"Oh. That's... okay. Thanks anyway.",
+					"Not quite the usual. It's fine. Really."
+				]
 			}
 		},
 		{
@@ -724,6 +760,10 @@
 					"Our first date was in the rain too. He forgot his umbrella then as well.",
 					"He bought me flowers on the way and hid them under his coat. They're a bit squashed. I love them.",
 					"My class made me a card today. It said 'best teacher', spelled three different ways."
+				],
+				"served_missed": [
+					"Oh... it's a little sad-looking. Ethan, don't laugh.",
+					"Hm, not as pretty as last time. We'll still share it."
 				]
 			},
 			"couple_talk": [
@@ -835,6 +875,10 @@
 					"She laughs at my jokes. Even the bad ones. Especially the bad ones.",
 					"I'm going to ask her something important one day. Not today. But one day.",
 					"She says bike grease smells romantic. I think she's the only one."
+				],
+				"served_missed": [
+					"Oh - it's, um, fine. Thank you.",
+					"Hm. A little different. She won't mind. I think."
 				]
 			}
 		},
@@ -917,6 +961,10 @@
 					"I used to sell flowers on this street. It was a very different street.",
 					"He proposed with a daisy. I still have it, pressed in a book.",
 					"Every week he brings me one flower. Just one. Forty-nine years."
+				],
+				"served_missed": [
+					"Oh. Not quite your usual, dear. Never mind, we all have those days.",
+					"Harold, it's a bit off today. Shh, she's trying her best."
 				]
 			},
 			"couple_talk": [
@@ -1024,6 +1072,10 @@
 					"She still laughs at my jokes. I think she's being kind.",
 					"I wrote her a letter every day the summer we met. Delivered them myself. Perks of the job.",
 					"She remembers every anniversary. I remember where we parked. Teamwork."
+				],
+				"served_missed": [
+					"Hm. Bit of a wobble on that one. Still better than the post office.",
+					"Not your finest, is it? Never mind. I've had worse."
 				]
 			}
 		}

@@ -281,8 +281,13 @@ func _serve(customer: Customer) -> void:
 		elif recipe.get("category") == "food":
 			has_food = true
 	var drink_color := Color(RecipeDB.get_recipe(drink).get("visual", {}).get("top", "#a8754c")) if not drink.is_empty() else Color.WHITE
-	customer.receive_order(drink_color, not drink.is_empty(), has_food)
-	customer.say(_random_line(customer.profile, "served", "Thank you!"))
+	var missed := order.missed_count()
+	customer.receive_order(drink_color, not drink.is_empty(), has_food, missed)
+	if missed > 0:
+		customer.say(_random_line(customer.profile, "served_missed", "Oh... it's not quite right. That's okay."))
+		hud.show_toast("%s seems a little disappointed." % customer.display_name, 3.0)
+	else:
+		customer.say(_random_line(customer.profile, "served", "Thank you!"))
 	AudioManager.play_sfx("cup_place")
 	order_served.emit(customer)
 	if not StoryDB.get_available_chapter(customer.customer_id).is_empty():

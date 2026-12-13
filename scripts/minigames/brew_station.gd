@@ -23,6 +23,8 @@ var _selected := {}       ## {"order": CafeOrder, "index": int} or empty
 var _recipe := {}
 var _step_index := 0
 var _perfect := false
+## The current item had a timing or mini-game step (so it could be missed).
+var _challenged := false
 var _busy := false
 var _step_tween: Tween
 var _order_group := ButtonGroup.new()
@@ -193,6 +195,7 @@ func _select(entry: Dictionary) -> void:
 	_recipe = RecipeDB.build_recipe(item.recipe_id, item.get("request", ""))
 	_step_index = 0
 	_perfect = false
+	_challenged = false
 	_refresh_orders()
 	_update_view()
 	if not Inventory.can_make(_recipe.id):
@@ -253,6 +256,8 @@ func _start_step(step: Dictionary) -> void:
 	if step.has("sfx"):
 		AudioManager.play_sfx(step.sfx)
 	var step_type: String = step.get("type", "progress")
+	if step_type in MINIGAME_TYPES or step_type == "timing":
+		_challenged = true
 	if step_type in MINIGAME_TYPES:
 		_open_minigame(step)
 	elif step_type == "timing":
@@ -310,10 +315,15 @@ func _complete_item() -> void:
 	var recipe_id: String = _recipe.id
 	Inventory.consume_recipe(recipe_id)
 	_update_view(true)
-	_set_hint("%s is ready for %s!%s" % [_recipe.name, order.customer_name, "  It turned out perfect." if _perfect else ""])
+	var verdict := ""
+	if _perfect:
+		verdict = "  It turned out perfect."
+	elif _challenged:
+		verdict = "  It's not quite right - %s may be a little disappointed." % order.customer_name
+	_set_hint("%s is ready for %s!%s" % [_recipe.name, order.customer_name, verdict])
 	AudioManager.play_sfx("cup_place")
 	_selected = {}
-	order_board.complete_item(order, index, _perfect)
+	order_board.complete_item(order, index, _perfect, _challenged and not _perfect)
 	item_prepared.emit(order, recipe_id, _perfect)
 	# Show the finished item for a moment, then move on to the next order.
 	await get_tree().create_timer(1.6).timeout
