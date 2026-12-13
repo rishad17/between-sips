@@ -37,6 +37,10 @@ func open() -> void:
 	for bus_name in _sliders:
 		(_sliders[bus_name] as HSlider).set_value_no_signal(Settings.get_volume(bus_name))
 		_update_value_label(bus_name)
+	if OS.has_feature("web"):
+		# The page goes fullscreen on the first tap and the player can leave it with Esc,
+		# so show the real state rather than the saved setting.
+		Settings.fullscreen = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_fullscreen.set_pressed_no_signal(Settings.fullscreen)
 	_fps.set_pressed_no_signal(Settings.show_fps)
 	_update_speed_buttons()

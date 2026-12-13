@@ -32,7 +32,10 @@ func _ready() -> void:
 	UITheme.apply_bundled_fonts(ThemeDB.get_project_theme())
 	load_settings()
 	apply_audio()
-	apply_display()
+	# On the web the page goes fullscreen on the first tap (see the Web preset's
+	# head include), so the saved setting isn't applied at startup there.
+	if not OS.has_feature("web"):
+		apply_display()
 
 
 func get_volume(bus_name: String) -> float:

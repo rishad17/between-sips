@@ -93,7 +93,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>#rotate-hint{display:none;position:fixed;inset:0;z-index:99;background:#1a110d;color:#f3e2c7;font:600 20px/1.5 Georgia,serif;text-align:center;align-items:center;justify-content:center;padding:32px}@media (orientation:portrait) and (pointer:coarse){#rotate-hint{display:flex}}</style><script>addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="rotate-hint";d.innerHTML="Between Sips<br><br>Turn your phone sideways to play &#8635;";document.body.appendChild(d)})</script>
+<meta name='apple-mobile-web-app-capable' content='yes'><meta name='mobile-web-app-capable' content='yes'><style>#rotate-hint{display:none;position:fixed;inset:0;z-index:99;background:#1a110d;color:#f3e2c7;font:600 20px/1.5 Georgia,serif;text-align:center;align-items:center;justify-content:center;padding:32px}@media (orientation:portrait) and (pointer:coarse){#rotate-hint{display:flex}}</style><script>addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='rotate-hint';d.innerHTML='Between Sips<br><br>Turn your phone sideways to play &#8635;';document.body.appendChild(d)});(function(){function go(){var e=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)return;var r=e.requestFullscreen||e.webkitRequestFullscreen;if(!r)return;try{var p=r.call(e,{navigationUI:'hide'});if(p&&p.then){p.then(function(){if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){})}}).catch(function(){})}}catch(x){}}function first(){go();['pointerup','touchend','keydown'].forEach(function(t){removeEventListener(t,first,true)})}['pointerup','touchend','keydown'].forEach(function(t){addEventListener(t,first,true)})})();</script><script>(function(){try{if(navigator.audioSession){navigator.audioSession.type='playback'}}catch(e){}function unlock(){try{var a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');a.setAttribute('playsinline','');var p=a.play();if(p&&p.catch){p.catch(function(){})}}catch(e){}removeEventListener('touchend',unlock,true)}addEventListener('touchend',unlock,true)})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -112,7 +112,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":31833648,"index.wasm":43682606},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":30839008,"index.wasm":43682606},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
