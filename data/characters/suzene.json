@@ -1,0 +1,83 @@
+{
+	"_comment": "Suzanne, the protagonist and café owner. The player sees the café through her. Art: res://assets/characters/suzene/ (see CHARACTER_ART_BRIEF.md, section 'Suzanne').",
+	"id": "suzene",
+	"name": "Suzanne",
+	"short_name": "Suzanne",
+	"age": 24,
+	"personality": "Gentle, quiet and observant. A natural listener who remembers everyone's usual order, and who finds it easier to ask about others than to talk about herself.",
+	"look": {
+		"skin": "#f4d9c6",
+		"hair": "#7a4b30",
+		"hair_style": "bun",
+		"eyes": "#8a5a32",
+		"outfit": "#f3ead9",
+		"accent": "#6f7f5a",
+		"bottom": "skirt",
+		"bottom_color": "#4a3328",
+		"shoes": "#3a2a20",
+		"accessory": "hairpin"
+	},
+	"_lines_comment": "Short lines Suzanne says during service (speech bubble above her, or in the dialogue box). {name} = guest's name, {order} = what they ordered. One is picked at random.",
+	"lines": {
+		"greet_new": [
+			"Welcome in! Sit anywhere you like.",
+			"Hello! Come in, make yourself comfortable.",
+			"Good to see you - welcome!"
+		],
+		"greet_new_rain": [
+			"Come in out of the rain! There's a warm seat by the window.",
+			"Oh, you're soaked - come in, come in!"
+		],
+		"greet_new_snow": [
+			"Come in from the cold! Shake the snow off anywhere."
+		],
+		"greet_return": [
+			"Welcome back, {name}!",
+			"{name}! Good to see you again.",
+			"Hi, {name}. Same seat as last time?"
+		],
+		"greet_regular": [
+			"{name}! I was hoping you'd stop by.",
+			"There you are, {name}. I'll start warming a cup.",
+			"{name}! The usual table's waiting."
+		],
+		"take_order": [
+			"{Order}, coming right up.",
+			"{Order} - I'll get started.",
+			"Of course. {Order}, just a moment."
+		],
+		"take_order_usual": [
+			"Your usual {order}? Coming right up.",
+			"{Order}, just how you like it.",
+			"I had a feeling. {Order}, coming up."
+		],
+		"hazel": [
+			"Morning, Hazel. You've had a busy day of sleeping, haven't you?",
+			"Don't mind her - she came with the café. Mum always said so.",
+			"She was Dad's shadow. Now she's mine, I suppose.",
+			"Five more minutes? Fine. Five more minutes.",
+			"Mum named you after your fur, you know. Hazelnut, like her favourite latte."
+		],
+		"hazel_rain": [
+			"Rain on the window and a warm sill. You've got the right idea, Hazel.",
+			"She loves the sound of the rain. So did Mum."
+		],
+		"serve": [
+			"Here you go - enjoy!",
+			"Careful, it's warm.",
+			"Made with care. Enjoy!"
+		],
+		"farewell": [
+			"Thank you, {name}! See you soon.",
+			"Take care, {name}!",
+			"Thanks for coming in, {name}."
+		],
+		"farewell_rain": [
+			"Stay dry out there, {name}!",
+			"Take care in the rain, {name}!"
+		],
+		"farewell_late": [
+			"Get home safe, {name}. Good night!"
+		]
+	}
+}

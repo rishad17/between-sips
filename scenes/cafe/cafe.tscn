@@ -1,0 +1,26 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/cafe/cafe.gd" id="1_cafe"]
+[ext_resource type="PackedScene" path="res://scenes/cafe/cafe_environment.tscn" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pause"]
+[ext_resource type="Script" path="res://scripts/cafe/order_board.gd" id="5_orders"]
+[ext_resource type="Script" path="res://scripts/customers/customer_manager.gd" id="6_customers"]
+[ext_resource type="PackedScene" path="res://scenes/minigames/brew_station.tscn" id="7_brew"]
+
+[node name="Cafe" type="Node"]
+script = ExtResource("1_cafe")
+
+[node name="OrderBoard" type="Node" parent="."]
+script = ExtResource("5_orders")
+
+[node name="CustomerManager" type="Node" parent="."]
+script = ExtResource("6_customers")
+
+[node name="Environment" parent="." instance=ExtResource("2_env")]
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="BrewStation" parent="." instance=ExtResource("7_brew")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

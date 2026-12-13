@@ -1,0 +1,40 @@
+{
+	"_comment": "Special days at the café (Milestone 9). The first event whose conditions match is today's event: checked when the café opens, and again if the weather turns. Conditions: day (exact day), min_day, weekday (Mon..Sun), weather (sunny, cloudy, rainy, heavy_rain, snowy), once (only ever happens one time). Effects: arrival (multiplies the gap between guests: lower = busier), tip_bonus (extra $ per paying guest), patience (guests wait this many times longer happily), featured (recipe ids guests are more likely to order), featured_bonus (extra $ tip when they get one). 'suzene' is what Suzanne says when the day starts; 'diary' is a line for her journal that night.",
+	"events": [
+		{
+			"id": "opening_day", "title": "Opening Day", "day": 14, "once": true,
+			"text": "Years ago today, Mum and Dad opened these doors for the first time. The regulars remember.",
+			"suzene": "Happy birthday, little café. They'd be so proud of you. ...Of us.",
+			"diary": "It was the café's birthday. One of the regulars brought flowers. I didn't cry until after closing, and then only a little.",
+			"effects": {"tip_bonus": 2, "arrival": 0.85}
+		},
+		{
+			"id": "first_snow", "title": "First Snow", "weather": "snowy", "once": true,
+			"text": "The first snow of the year. Everyone wants something warm in their hands.",
+			"suzene": "First snow. Dad always had the cocoa on before anyone even asked.",
+			"diary": "The first snow came today. I put the cocoa on before anyone asked, the way Dad did.",
+			"effects": {"featured": ["hot_chocolate", "rainy_cocoa", "chai_latte"], "featured_bonus": 1}
+		},
+		{
+			"id": "storm_shelter", "title": "Storm Shelter", "weather": "heavy_rain", "min_day": 3,
+			"text": "A storm rolls over the city. People duck in to wait it out: they'll be patient, and they'll want warming up.",
+			"suzene": "Come in, come in - you're soaked! Sit anywhere near the radiator.",
+			"diary": "A storm today. Half the street came in dripping. Nobody minded waiting - it was too nice to go back out.",
+			"effects": {"patience": 1.4, "featured": ["black_tea", "chai_latte", "rainy_cocoa", "hot_chocolate"], "featured_bonus": 1}
+		},
+		{
+			"id": "market_day", "title": "Saturday Market", "weekday": "Sat", "min_day": 5,
+			"text": "The street market is set up outside. A busy day: more guests, and they're in a generous mood.",
+			"suzene": "Market day! Mum always baked extra on market days. I should have listened to her.",
+			"diary": "Market day. The whole street smelled of oranges and woodsmoke, and we were busy from the first minute.",
+			"effects": {"arrival": 0.75, "tip_bonus": 1, "featured": ["croissant", "cinnamon_roll", "muffin"]}
+		},
+		{
+			"id": "slow_sunday", "title": "Slow Sunday", "weekday": "Sun", "min_day": 6,
+			"text": "A slow, soft Sunday. Fewer guests, but nobody's in a hurry, and everyone lingers.",
+			"suzene": "Sundays were for slow breakfasts, once. Maybe they still can be.",
+			"diary": "A slow Sunday. I let myself sit down twice. Hazel approved.",
+			"effects": {"arrival": 1.25, "patience": 1.5, "tip_bonus": 1}
+		}
+	]
+}

@@ -1,0 +1,79 @@
+{
+	"_comment": "Decoration catalogue. placement: floor | wall | counter | sill | surface (counter or sill). size: [width, height] in pixels, measured up from the item's bottom-centre. seats: sitting spots relative to the bottom-centre ([x, y] of the guest's hips). charm makes the cafe more inviting (more guests, better tips). gift items cannot be bought - guests give them to you. requires (optional) unlocks a piece through the story or progress: flag (a story flag), day, reputation (stars) or stage (Suzanne's stage); until then the shop shows it locked with its unlock_hint.",
+	"categories": [
+		{"id": "tables", "name": "Tables"},
+		{"id": "seating", "name": "Chairs & Sofas"},
+		{"id": "lamps", "name": "Lamps"},
+		{"id": "plants", "name": "Plants"},
+		{"id": "wall", "name": "Wall Decor"},
+		{"id": "paintings", "name": "Paintings"},
+		{"id": "shelves", "name": "Shelves"},
+		{"id": "counter", "name": "Counter"},
+		{"id": "extras", "name": "Little Extras"},
+		{"id": "gifts", "name": "Gifts"}
+	],
+	"items": [
+		{"id": "bistro_table", "name": "Round Bistro Table", "category": "tables", "price": 40, "charm": 2, "placement": "floor", "kind": "round_table", "size": [120, 112]},
+		{"id": "oak_table", "name": "Oak Square Table", "category": "tables", "price": 55, "charm": 3, "placement": "floor", "kind": "square_table", "size": [150, 104]},
+		{"id": "bentwood_chair", "name": "Bentwood Chair", "category": "seating", "price": 25, "charm": 1, "placement": "floor", "kind": "chair", "size": [84, 216], "seats": [[0, -98]], "color": "#a8644e"},
+		{"id": "rattan_chair", "name": "Rattan Chair", "category": "seating", "price": 35, "charm": 2, "placement": "floor", "kind": "rattan_chair", "size": [96, 200], "seats": [[0, -96]], "color": "#c9a46c"},
+		{"id": "armchair", "name": "Reading Armchair", "category": "seating", "price": 60, "charm": 3, "placement": "floor", "kind": "armchair", "size": [130, 150], "seats": [[0, -84]], "color": "#6f8a6a"},
+		{"id": "loveseat", "name": "Velvet Loveseat", "category": "seating", "price": 90, "charm": 4, "placement": "floor", "kind": "sofa", "size": [230, 150], "seats": [[-52, -84], [52, -84]], "color": "#8a4a4f"},
+		{"id": "floor_lamp", "name": "Brass Floor Lamp", "category": "lamps", "price": 45, "charm": 3, "placement": "floor", "kind": "floor_lamp", "size": [80, 250], "glow": [0, -226, 150]},
+		{"id": "paper_lantern", "name": "Paper Lantern", "category": "lamps", "price": 20, "charm": 2, "placement": "surface", "kind": "lantern", "size": [52, 76], "glow": [0, -36, 90]},
+		{"id": "candle_trio", "name": "Candle Trio", "category": "lamps", "price": 12, "charm": 1, "placement": "surface", "kind": "candles", "size": [70, 50], "glow": [0, -34, 70]},
+		{"id": "monstera_pot", "name": "Potted Monstera", "category": "plants", "price": 35, "charm": 3, "placement": "floor", "kind": "monstera", "size": [130, 190]},
+		{"id": "fern_stand", "name": "Fern on a Stand", "category": "plants", "price": 30, "charm": 2, "placement": "floor", "kind": "fern_stand", "size": [100, 170]},
+		{"id": "succulents", "name": "Succulent Trio", "category": "plants", "price": 12, "charm": 1, "placement": "surface", "kind": "succulents", "size": [84, 44]},
+		{"id": "flower_vase", "name": "Flower Vase", "category": "plants", "price": 15, "charm": 2, "placement": "surface", "kind": "vase", "size": [50, 90]},
+		{"id": "wall_clock", "name": "Station Clock", "category": "wall", "price": 30, "charm": 2, "placement": "wall", "kind": "clock", "size": [80, 80]},
+		{"id": "round_mirror", "name": "Round Mirror", "category": "wall", "price": 40, "charm": 2, "placement": "wall", "kind": "mirror", "size": [96, 96]},
+		{"id": "garland", "name": "Dried Flower Garland", "category": "wall", "price": 18, "charm": 2, "placement": "wall", "kind": "garland", "size": [180, 60]},
+		{"id": "painting_sea", "name": "Seaside Painting", "category": "paintings", "price": 50, "charm": 3, "placement": "wall", "kind": "painting_sea", "size": [140, 104]},
+		{"id": "painting_city", "name": "Night City Print", "category": "paintings", "price": 40, "charm": 3, "placement": "wall", "kind": "painting_city", "size": [104, 140]},
+		{"id": "bookshelf", "name": "Tall Bookshelf", "category": "shelves", "price": 70, "charm": 3, "placement": "floor", "kind": "bookshelf", "size": [130, 240]},
+		{"id": "wall_shelf", "name": "Floating Shelf", "category": "shelves", "price": 25, "charm": 2, "placement": "wall", "kind": "wall_shelf", "size": [160, 64]},
+		{"id": "cake_stand", "name": "Cake Stand", "category": "counter", "price": 25, "charm": 2, "placement": "counter", "kind": "cake_stand", "size": [96, 96]},
+		{"id": "record_player", "name": "Record Player", "category": "counter", "price": 60, "charm": 4, "placement": "counter", "kind": "record_player", "size": [110, 70]},
+		{"id": "bean_jars", "name": "Coffee Bean Jars", "category": "counter", "price": 15, "charm": 1, "placement": "counter", "kind": "jars", "size": [96, 62]},
+		{"id": "mika_painting", "name": "Mika's Painting", "category": "gifts", "price": 0, "charm": 5, "placement": "wall", "kind": "mika_painting", "size": [160, 120], "gift": true},
+		{"id": "sheet_music", "name": "Eleanor's Sheet Music", "category": "gifts", "price": 0, "charm": 4, "placement": "wall", "kind": "sheet_music", "size": [120, 140], "gift": true},
+		{"id": "daniel_plant", "name": "Daniel's Desk Plant", "category": "gifts", "price": 0, "charm": 3, "placement": "surface", "kind": "desk_plant", "size": [64, 90], "gift": true},
+		{"id": "herb_pots", "name": "Mum's Herb Pots", "category": "plants", "price": 30, "charm": 2, "placement": "surface", "kind": "herb_pots", "size": [110, 70], "requires": {"flag": "read_recipe_book"}, "unlock_hint": "Unlocks when Suzanne reads the recipe book."},
+		{"id": "opening_bunting", "name": "Opening-Day Bunting", "category": "wall", "price": 35, "charm": 3, "placement": "wall", "kind": "bunting", "size": [200, 60], "requires": {"flag": "remembered_photo"}, "unlock_hint": "Unlocks when Suzanne looks at the photo."},
+		{"id": "brass_desk_lamp", "name": "Dad's Brass Desk Lamp", "category": "lamps", "price": 50, "charm": 3, "placement": "surface", "kind": "desk_lamp", "size": [70, 96], "glow": [10, -76, 100], "requires": {"flag": "remembered_watch"}, "unlock_hint": "Unlocks with a memory of Dad's watch."},
+		{"id": "umbrella_stand", "name": "Umbrella Stand", "category": "extras", "price": 25, "charm": 1, "placement": "floor", "kind": "umbrella_stand", "size": [60, 130], "requires": {"day": 4}, "unlock_hint": "Unlocks on day 4."},
+		{"id": "specials_easel", "name": "Specials Easel", "category": "extras", "price": 45, "charm": 2, "placement": "floor", "kind": "easel", "size": [110, 190], "requires": {"reputation": 2.0}, "unlock_hint": "Unlocks at 2 stars."},
+		{"id": "margaret_tea_tin", "name": "Margaret's Tea Tin", "category": "gifts", "price": 0, "charm": 4, "placement": "surface", "kind": "tea_tin", "size": [56, 70], "gift": true},
+		{"id": "hana_paper_cranes", "name": "Hana's Paper Cranes", "category": "gifts", "price": 0, "charm": 3, "placement": "wall", "kind": "paper_cranes", "size": [190, 110], "gift": true},
+		{"id": "theo_book_stack", "name": "Theo's Secondhand Books", "category": "gifts", "price": 0, "charm": 3, "placement": "surface", "kind": "book_stack", "size": [104, 76], "gift": true}
+	],
+	"styles": {
+		"wallpaper": [
+			{"id": "walnut_brick", "name": "Walnut & Red Brick", "price": 0, "charm": 0, "wall_top": "#3b2519", "wall_bottom": "#553623", "brick_a": "#6e3d2c", "brick_b": "#8a5238", "mortar": "#3a2219", "pattern": "none"},
+			{"id": "whitewashed", "name": "Whitewashed Brick", "price": 60, "charm": 2, "wall_top": "#4a3a30", "wall_bottom": "#6a5444", "brick_a": "#bfae9c", "brick_b": "#d9cbb8", "mortar": "#8c7b6a", "pattern": "none"},
+			{"id": "sage_stripes", "name": "Sage Stripes", "price": 70, "charm": 3, "wall_top": "#2f3a2e", "wall_bottom": "#475540", "brick_a": "#5d6b4f", "brick_b": "#76855f", "mortar": "#2b3326", "pattern": "stripes"},
+			{"id": "midnight_floral", "name": "Midnight Floral", "price": 80, "charm": 3, "wall_top": "#1f2433", "wall_bottom": "#333a52", "brick_a": "#4a4f6b", "brick_b": "#5f6585", "mortar": "#1c2030", "pattern": "floral"}
+		],
+		"floor": [
+			{"id": "oak_planks", "name": "Oak Planks", "price": 0, "charm": 0, "top": "#5a3a27", "bottom": "#3f281b", "pattern": "planks", "rug": ["#8a5f5a", "#a87a6e", "#8f6460"]},
+			{"id": "honey_planks", "name": "Honey Planks", "price": 50, "charm": 1, "top": "#8a6440", "bottom": "#5e4128", "pattern": "planks", "rug": ["#6f7f8f", "#93a2ad", "#77889a"]},
+			{"id": "checker_tiles", "name": "Checker Tiles", "price": 70, "charm": 2, "top": "#d8ccb8", "bottom": "#a89a86", "pattern": "checker", "rug": ["#7a4a3a", "#a0624c", "#844f3e"]},
+			{"id": "terracotta", "name": "Terracotta Tiles", "price": 60, "charm": 2, "top": "#a8613f", "bottom": "#7a4128", "pattern": "tiles", "rug": ["#5d6b4f", "#7d8c69", "#65745a"]}
+		],
+		"curtains": [
+			{"id": "none", "name": "No Curtains", "price": 0, "charm": 0},
+			{"id": "linen", "name": "Cream Linen", "price": 40, "charm": 2, "color": "#e8dcc6"},
+			{"id": "velvet", "name": "Wine Velvet", "price": 60, "charm": 3, "color": "#7a2f37"},
+			{"id": "sage", "name": "Sage Cotton", "price": 45, "charm": 2, "color": "#8fa58a"}
+		]
+	},
+	"upgrades": [
+		{"id": "tip_jar", "name": "Tip Jar", "price": 50, "description": "Happy guests sometimes drop an extra coin in the jar (+$1)."},
+		{"id": "cafe_sign", "name": "Hand-painted Sign", "price": 100, "description": "A sign by the door. Guests find you a little more often."},
+		{"id": "comfy_cushions", "name": "Comfy Cushions", "price": 120, "description": "Soft cushions everywhere. Guests stay happier while they wait."},
+		{"id": "steady_pitcher", "name": "Steady Milk Pitcher", "price": 80, "description": "A balanced pitcher with a fine spout. Latte art is more forgiving."},
+		{"id": "tea_timer", "name": "Brass Tea Timer", "price": 60, "description": "Chimes when the tea is just right. The perfect steeping window is wider."},
+		{"id": "pro_grinder", "name": "Pro Grinder & Kettle", "price": 150, "description": "Better tools: preparation steps finish 35% faster."}
+	]
+}

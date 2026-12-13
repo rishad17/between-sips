@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pck binary
+*.wasm binary
+*.png binary
+*.wav binary
+*.ttf binary

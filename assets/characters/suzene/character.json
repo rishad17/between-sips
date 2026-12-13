@@ -1,0 +1,17 @@
+{
+	"expressions": [
+		"neutral",
+		"gentle_smile",
+		"happy",
+		"sad",
+		"surprised",
+		"embarrassed",
+		"worried",
+		"thoughtful",
+		"nostalgic",
+		"tired",
+		"laughing"
+	],
+	"head_top": 158,
+	"seated_head_top": 202
+}

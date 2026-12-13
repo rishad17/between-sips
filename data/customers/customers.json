@@ -1,0 +1,1031 @@
+{
+	"customers": [
+		{
+			"id": "mika",
+			"name": "Mika Aoyama",
+			"short_name": "Mika",
+			"age": 24,
+			"personality": "Cheerful freelance illustrator who sketches the rain from the window seat.",
+			"favorite_drinks": [
+				"latte",
+				"hot_chocolate"
+			],
+			"favorite_foods": [
+				"cheesecake"
+			],
+			"food_chance": 0.6,
+			"look": {
+				"skin": "#f6dccb",
+				"hair": "#3b2620",
+				"hair_style": "long",
+				"eyes": "#6b3a26",
+				"outfit": "#efe3cf",
+				"accent": "#d9918a",
+				"bottom": "skirt",
+				"bottom_color": "#3e3a4a",
+				"shoes": "#5a3a2a",
+				"accessory": "hairclip"
+			},
+			"lines": {
+				"first_visit": [
+					"Oh! This place is so cozy... is it new? I've walked past this street a hundred times.",
+					"It smells wonderful in here. Mind if I sit by the window?"
+				],
+				"return_visit": [
+					"Hi again! I couldn't stop thinking about this place.",
+					"Back for my window seat - the light here is perfect for sketching.",
+					"Is my window seat still free? I came straight here!",
+					"I drew your café last night from memory. I got the lamps wrong, so I'm back to check.",
+					"Hello again! I brought a new sketchbook. It needs a good first page.",
+					"Me again! I think the rain followed me here. It likes this place too."
+				],
+				"order": [
+					"Could I have {order}, please?",
+					"I'll take {order}. My hands need something warm to hold.",
+					"Hmm... {order}, please! I always want to try everything.",
+					"{order}, please - I'll sketch it before I drink it.",
+					"Could I get {order}? I've been daydreaming about it since breakfast.",
+					"Let's do {order} today. Something cosy."
+				],
+				"served": [
+					"It's almost too pretty to drink!",
+					"Thank you! This is exactly what I needed.",
+					"Look at that! It's going straight into my sketchbook.",
+					"Oh, the colours! Thank you!",
+					"Mm, it smells like a warm blanket.",
+					"You make everything look like a still life."
+				],
+				"thanks": [
+					"This coffee is just perfect... it really brightens my day!",
+					"I got three sketches done. I think this café is good luck.",
+					"Thank you! I filled four pages today. That's a record.",
+					"This was the nicest part of my day. See you soon!",
+					"Warm hands and a full sketchbook. Perfect.",
+					"I'll bring you a drawing one day. A proper one!"
+				],
+				"weather": {
+					"rainy": "The rain makes everything look like a painting, don't you think?",
+					"heavy_rain": "I got completely soaked... worth it, though.",
+					"sunny": "Such a bright day! I almost stayed outside to draw."
+				}
+			}
+		},
+		{
+			"id": "daniel",
+			"name": "Daniel Hart",
+			"short_name": "Daniel",
+			"age": 41,
+			"personality": "A tired accountant quietly wondering whether he chose the right life.",
+			"favorite_drinks": [
+				"americano",
+				"espresso"
+			],
+			"favorite_foods": [
+				"croissant"
+			],
+			"food_chance": 0.4,
+			"look": {
+				"skin": "#e9c6a8",
+				"hair": "#2a2522",
+				"hair_style": "short",
+				"eyes": "#3a3a3a",
+				"outfit": "#33405a",
+				"accent": "#d8d2c4",
+				"bottom": "pants",
+				"bottom_color": "#2b2b33",
+				"shoes": "#1f1a18",
+				"accessory": "glasses"
+			},
+			"lines": {
+				"first_visit": [
+					"Evening. I was walking home and... well, the lights looked warm.",
+					"Quiet in here. Good. Quiet is good."
+				],
+				"return_visit": [
+					"Me again. Long day at the office.",
+					"I've started taking the long way home. It passes right by here.",
+					"Evening. The spreadsheets won today.",
+					"Hi. I almost went straight home. Almost.",
+					"Evening. First time I've sat down since nine.",
+					"Me again. I'm starting to look forward to this part of the day."
+				],
+				"order": [
+					"{order}, please. It's been one of those days.",
+					"Just {order}. Thanks.",
+					"I'll have {order}. Thanks.",
+					"Could I get {order}? I've earned it, I think.",
+					"{order}. ...Please. Sorry, long day.",
+					"{order}, please. Whatever makes today feel shorter."
+				],
+				"served": [
+					"Thanks. That's... actually really good.",
+					"Hm. You make it better than the place near my office.",
+					"Thanks. Smells like a better week.",
+					"Oh. That's nice. Really nice.",
+					"That's the first good thing that's happened since lunch.",
+					"Thank you. I'll drink it slowly, for once."
+				],
+				"thanks": [
+					"I needed this more than I realised. Thank you.",
+					"Same time tomorrow, probably.",
+					"Thanks. I think I'll take the long way home again.",
+					"That helped. More than the meeting did, anyway.",
+					"Good night. I feel a little more like a person.",
+					"See you. Probably tomorrow. Definitely tomorrow."
+				],
+				"weather": {
+					"rainy": "Forgot my umbrella. Story of my week.",
+					"heavy_rain": "I'll wait out the storm here, if that's alright.",
+					"sunny": "Nice day. Spent all of it under fluorescent lights, of course."
+				}
+			}
+		},
+		{
+			"id": "sora",
+			"name": "Sora Kimura",
+			"short_name": "Sora",
+			"age": 19,
+			"personality": "First-year university student, nervous about exams and living alone for the first time.",
+			"favorite_drinks": [
+				"hot_chocolate",
+				"latte"
+			],
+			"favorite_foods": [
+				"cookie"
+			],
+			"food_chance": 0.7,
+			"look": {
+				"skin": "#f3d6c2",
+				"hair": "#7a4a2c",
+				"hair_style": "bob",
+				"eyes": "#4a6a3a",
+				"outfit": "#a9c19f",
+				"accent": "#f2efe6",
+				"bottom": "pants",
+				"bottom_color": "#4a5068",
+				"shoes": "#e9e3d8",
+				"accessory": ""
+			},
+			"lines": {
+				"first_visit": [
+					"Um, hi! Is it okay if I study here for a while? The library's packed.",
+					"This is my first time somewhere like this alone. It's nice!"
+				],
+				"return_visit": [
+					"Hi! I brought my notes again. Wish me luck?",
+					"I told my roommate about this place. Don't worry, I didn't tell her where my favourite seat is.",
+					"Hi! I survived the quiz! Barely, but I survived.",
+					"Hello! I came early so I could get my favourite seat.",
+					"Um, hi again! I brought flashcards. Lots of flashcards.",
+					"Hi! My mum asked if I'm eating properly. I said I know a good café."
+				],
+				"order": [
+					"Could I get {order}? Please?",
+					"Um... {order}, please! I need the energy.",
+					"{order}, please! It's going to be a long study night.",
+					"Could I try {order}? I want to be brave today.",
+					"Um, {order}? Is that okay? Thank you!",
+					"{order}, please! My brain needs a little help."
+				],
+				"served": [
+					"Waah, it looks so good!",
+					"Thank you so much!",
+					"It's so pretty, I don't want to ruin it!",
+					"Thank you! This is my reward for chapter five.",
+					"Wow, you're so fast. And it looks amazing!",
+					"Thank you! Okay. Focus. After one sip."
+				],
+				"thanks": [
+					"I actually understood chapter four. Thank you!",
+					"I'll come back after my exam. Promise!",
+					"I finished all my notes! Thank you for the quiet.",
+					"I feel like I can actually pass now. Thank you!",
+					"See you soon! Wish my brain luck.",
+					"Thank you! Studying here feels less lonely."
+				],
+				"weather": {
+					"rainy": "I like studying when it rains. It feels like the world is pausing.",
+					"heavy_rain": "My shoes are full of water. Is that... normal for this city?",
+					"sunny": "Everyone's outside having fun and I'm here with flashcards. Ha..."
+				}
+			}
+		},
+		{
+			"id": "eleanor",
+			"name": "Eleanor Price",
+			"short_name": "Eleanor",
+			"age": 67,
+			"personality": "A retired piano teacher with endless stories and a soft spot for rainy afternoons.",
+			"favorite_drinks": [
+				"black_tea"
+			],
+			"favorite_foods": [
+				"cheesecake",
+				"croissant"
+			],
+			"food_chance": 0.65,
+			"look": {
+				"skin": "#f1d5c4",
+				"hair": "#cfc8c2",
+				"hair_style": "bun",
+				"eyes": "#4f6a8a",
+				"outfit": "#c98f8f",
+				"accent": "#efe3cf",
+				"bottom": "skirt",
+				"bottom_color": "#5a4a5a",
+				"shoes": "#4a3a30",
+				"accessory": "glasses"
+			},
+			"lines": {
+				"first_visit": [
+					"Hello, dear. A new café! When I was young this street had a little music shop.",
+					"What a lovely room. You can tell someone cares about it."
+				],
+				"return_visit": [
+					"Good to see you again, dear.",
+					"I told my old students about you. Expect some very polite visitors.",
+					"Hello again, dear. My knees told me it would rain, and here I am.",
+					"Ah, there you are. I've been humming all the way here.",
+					"Good day, dear. I hope you've saved me a quiet corner.",
+					"Hello, dear. I brought a story today. You'll have to pretend you haven't heard it."
+				],
+				"order": [
+					"I'd love {order}, if you'd be so kind.",
+					"{order}, please - and take your time, there's no rush.",
+					"{order}, please, dear. Nothing makes an afternoon like it.",
+					"I think {order} today. One must treat oneself.",
+					"Could I trouble you for {order}? Thank you, dear.",
+					"{order}, please. My husband always ordered for me, you know. I'm still practising."
+				],
+				"served": [
+					"Oh, that's lovely. Thank you, dear.",
+					"Just the way I like it.",
+					"How pretty. You have an artist's touch.",
+					"Thank you, dear. It's like a little melody in a cup.",
+					"Oh, wonderful. You've done it beautifully.",
+					"Lovely. Just like the old tea room by the music shop."
+				],
+				"thanks": [
+					"You remind me of a student I once had. Patient hands.",
+					"A good cup of tea fixes most things. The rest, it makes bearable.",
+					"Thank you, dear. Practise kindness like scales - a little every day.",
+					"A lovely afternoon. My students never let me sit this long.",
+					"Goodbye, dear. Don't work too hard. Rests are part of the music.",
+					"Thank you. I shall tell everyone you're the best in town."
+				],
+				"weather": {
+					"rainy": "Rain always reminds me of Chopin. Very fitting for tea.",
+					"heavy_rain": "My, what a storm. Perfect weather for staying in.",
+					"sunny": "Such a bright day. My garden will be thrilled."
+				}
+			}
+		},
+		{
+			"id": "ren",
+			"name": "Ren Takeda",
+			"short_name": "Ren",
+			"age": 29,
+			"personality": "A line cook working double shifts and secretly dreaming of opening his own restaurant.",
+			"favorite_drinks": [
+				"espresso",
+				"americano"
+			],
+			"favorite_foods": [
+				"cookie",
+				"croissant"
+			],
+			"food_chance": 0.5,
+			"look": {
+				"skin": "#e2b894",
+				"hair": "#1e2233",
+				"hair_style": "ponytail",
+				"eyes": "#2f2a26",
+				"outfit": "#3a3633",
+				"accent": "#d8b07a",
+				"bottom": "pants",
+				"bottom_color": "#2a2a2a",
+				"shoes": "#d9d2c6",
+				"accessory": ""
+			},
+			"lines": {
+				"first_visit": [
+					"Hey. Just finished a shift. My feet are killing me.",
+					"Nice place. Smells like real butter in here - I respect that."
+				],
+				"return_visit": [
+					"Yo. I've been thinking about your croissants all day.",
+					"Back again. Don't tell my head chef.",
+					"Hey. Double shift done. I'm basically a ghost.",
+					"Back. I dreamed about your pastry case. Is that weird? That's weird.",
+					"Yo. My head chef yelled at me today. This is my therapy.",
+					"Hey, chef. I've got twenty minutes and zero energy."
+				],
+				"order": [
+					"{order}. Make it a good one?",
+					"Let me get {order}. Professional curiosity.",
+					"{order}. Surprise me with how good it is.",
+					"Gimme {order}. I'm studying your technique.",
+					"{order}, please. I've been on my feet for eleven hours.",
+					"Let's go with {order}. I want to see how you do it."
+				],
+				"served": [
+					"Oh, that's well done. Seriously.",
+					"Thanks, chef.",
+					"Look at that plating. Respect.",
+					"Thanks. Don't tell anyone a cook got emotional over a cup.",
+					"Clean work. You'd survive a dinner rush.",
+					"Nice. Simple, done right. That's the hardest thing."
+				],
+				"thanks": [
+					"One day I'll have a place like this. Well - with a kitchen.",
+					"That hit the spot. Back to the grind tomorrow.",
+					"Good stuff. I'm stealing an idea or two, just so you know.",
+					"That's me recharged. Thanks, chef.",
+					"Back to the fryer tomorrow. This helped.",
+					"Someday you'll eat at my place. On the house."
+				],
+				"weather": {
+					"rainy": "Rain means fewer customers at the restaurant. Lucky me, early break.",
+					"heavy_rain": "Kitchen flooded a little. Not my problem tonight.",
+					"sunny": "Patio was packed all day. Never seen so many sandwiches."
+				}
+			}
+		},
+		{
+			"id": "yuna",
+			"name": "Yuna Park",
+			"short_name": "Yuna",
+			"age": 33,
+			"personality": "A night-shift nurse who finds her calm in small, quiet routines.",
+			"favorite_drinks": [
+				"latte",
+				"black_tea"
+			],
+			"favorite_foods": [
+				"croissant"
+			],
+			"food_chance": 0.45,
+			"look": {
+				"skin": "#f0d0b8",
+				"hair": "#4a2e3a",
+				"hair_style": "ponytail",
+				"eyes": "#5a3a2a",
+				"outfit": "#9db4d6",
+				"accent": "#f4ede3",
+				"bottom": "pants",
+				"bottom_color": "#3a3f52",
+				"shoes": "#e9e3d8",
+				"accessory": ""
+			},
+			"lines": {
+				"first_visit": [
+					"Hi. I've got an hour before my shift. Is that enough time to relax here?",
+					"It's so calm. The hospital is never calm."
+				],
+				"return_visit": [
+					"Hello again. This has become my little ritual.",
+					"I've been counting down the hours to this cup.",
+					"Hi. Long night, then a long day. This is the in-between.",
+					"Hello again. I've been thinking about this cup since three in the morning.",
+					"Hi. I only have forty minutes, but they're mine.",
+					"Hello. It's nice to be somewhere nobody needs anything from me."
+				],
+				"order": [
+					"Could I have {order}?",
+					"{order}, please. And maybe a minute of quiet.",
+					"{order}, please. Something gentle.",
+					"Could I have {order}? Thank you.",
+					"{order}, please. I'll drink it slowly.",
+					"I think {order} today. Thank you for asking how I am."
+				],
+				"served": [
+					"Mm. Thank you. Really.",
+					"That looks perfect.",
+					"Oh, that's lovely. Thank you.",
+					"It's warm all the way through my hands.",
+					"Perfect. You always get it right.",
+					"Thank you. That's the kindest thing anyone's handed me all day."
+				],
+				"thanks": [
+					"Okay. I think I'm ready for the night now.",
+					"Thank you for this. You have no idea.",
+					"I feel human again. Thank you.",
+					"Back to the ward. I'll take this calm with me.",
+					"Thank you. See you after my next shift.",
+					"That was exactly the quiet I needed."
+				],
+				"weather": {
+					"rainy": "Rainy nights are always busy at the ER. I'm stocking up on calm.",
+					"heavy_rain": "Drive safe tonight, okay? I'll see the ones who don't.",
+					"sunny": "I slept through the sunshine again. Night shift life."
+				}
+			}
+		},
+		{
+			"id": "walter",
+			"name": "Walter Greene",
+			"short_name": "Walter",
+			"age": 76,
+			"personality": "A retired clockmaker who comes in every afternoon at two, always to the same table, always ordering two cups of tea.",
+			"first_day": 2,
+			"favorite_drinks": [
+				"black_tea"
+			],
+			"favorite_foods": [
+				"croissant"
+			],
+			"food_chance": 0.35,
+			"look": {
+				"skin": "#ecc9b0",
+				"hair": "#d9d4ce",
+				"hair_style": "short",
+				"eyes": "#5a6a7a",
+				"outfit": "#6b5a48",
+				"accent": "#c9b48a",
+				"bottom": "pants",
+				"bottom_color": "#3e3a36",
+				"shoes": "#2a2220",
+				"accessory": "glasses"
+			},
+			"lines": {
+				"first_visit": [
+					"Good afternoon. Is this table free? ...It used to be a bookshop, this building. A very long time ago.",
+					"Afternoon. A café, now. How nice. The rain is friendlier from in here."
+				],
+				"return_visit": [
+					"Two o'clock again. The days come round faster every year.",
+					"Afternoon, Suzanne. Same table, if it's free.",
+					"Good afternoon. Right on time - I wound my watch this morning.",
+					"Afternoon, my dear. The rain kept me company on the walk.",
+					"Hello again. Same chair, same window. I like things that stay.",
+					"Afternoon. My knees and I have agreed to visit you every day."
+				],
+				"order": [
+					"{order}, please. And a second cup, if it's no trouble.",
+					"I'll have {order}, thank you. No rush at all.",
+					"{order}, please. Two cups, as always.",
+					"I'll take {order}. And the second cup, if you would.",
+					"{order}, please, my dear. And another cup beside it.",
+					"Could I have {order}? Two cups. Old habits."
+				],
+				"served": [
+					"Thank you, my dear.",
+					"Lovely. Just the colour Margaret liked.",
+					"Thank you. You pour as carefully as I used to fit a balance wheel.",
+					"Ah. That's just right.",
+					"Thank you, my dear. Two cups. Perfect.",
+					"Beautiful. She would have approved."
+				],
+				"thanks": [
+					"Same time tomorrow, if my knees allow it.",
+					"Thank you. The afternoons are a little less quiet, in here.",
+					"Thank you. The clocks in here run a little slower. I like that.",
+					"Until tomorrow, my dear.",
+					"Thank you. An old man's afternoon, well spent.",
+					"Good day. Mind you don't work too late."
+				],
+				"weather": {
+					"rainy": "Margaret loved the rain. Said it made the world sound smaller.",
+					"heavy_rain": "My umbrella has seen better decades.",
+					"sunny": "Sunshine at two. She'd have marched me to the park by now.",
+					"snowy": "Snow! I walked slowly. Clockmakers are patient people."
+				}
+			},
+			"favorite_chance": 1.0
+		},
+		{
+			"id": "hana",
+			"name": "Hana Mori",
+			"short_name": "Hana",
+			"age": 26,
+			"personality": "A junior copywriter at an advertising agency who lives on iced coffee and deadlines, and hasn't taken a real lunch break in a year. She used to write poems.",
+			"first_day": 3,
+			"favorite_drinks": [
+				"iced_coffee",
+				"americano"
+			],
+			"favorite_foods": [
+				"sandwich",
+				"muffin"
+			],
+			"food_chance": 0.45,
+			"look": {
+				"skin": "#f1d2bb",
+				"hair": "#2b2028",
+				"hair_style": "bob",
+				"eyes": "#4a3a30",
+				"outfit": "#e6e1d6",
+				"accent": "#3d4b66",
+				"bottom": "skirt",
+				"bottom_color": "#3d4b66",
+				"shoes": "#2a2224",
+				"accessory": "none"
+			},
+			"lines": {
+				"first_visit": [
+					"Hi! Sorry - can I get something to go? I'll drink it here. For five minutes. Maybe four.",
+					"Hello! Is the wifi... oh, there isn't any. That's either terrible or wonderful."
+				],
+				"return_visit": [
+					"Hi again! My five minutes start now.",
+					"Back again. Don't tell my manager.",
+					"Hi! I told my calendar I'm in a 'meeting'. This is the meeting.",
+					"Hello! Eleven unread emails. They can wait. They can all wait.",
+					"Hi again! I walked here instead of running. Growth!",
+					"Me again! My laptop's in my bag and it's staying there."
+				],
+				"order": [
+					"{order}, please! Whatever's fastest - no, actually, whatever's best.",
+					"Could I have {order}? Thank you, you're a lifesaver.",
+					"{order}, please! The good kind of fast.",
+					"Could I have {order}? I'm going to actually taste it this time.",
+					"{order}, please - I'll even sit down for it.",
+					"Um, {order}! Sorry, I had a whole slogan for this and forgot it."
+				],
+				"served": [
+					"Oh, that looks too nice to rush.",
+					"Thank you! Okay. Breathing. Drinking. Both.",
+					"Oh, wow. I'd write a tagline for this, but it speaks for itself.",
+					"Thank you! It's too pretty for a desk.",
+					"This is the most relaxing thing on my to-do list.",
+					"Thank you! Five minutes, starting... now. Okay, ten."
+				],
+				"thanks": [
+					"Back to the inbox. Wish me luck!",
+					"That was the best eleven minutes of my week.",
+					"That's the best break I've taken all month. Thank you!",
+					"Back to the deadlines. I feel braver, though.",
+					"Thank you! I wrote two lines of a poem on a napkin. Don't tell anyone.",
+					"See you tomorrow - same five minutes!"
+				],
+				"weather": {
+					"rainy": "I forgot my umbrella. Again. The rain doesn't care about my deadlines either.",
+					"heavy_rain": "I ran here from the office. Through that. Worth it.",
+					"sunny": "It's sunny and I've been inside since seven. That's a crime, isn't it?",
+					"snowy": "Snow! Everyone at work is pretending not to look out the window."
+				}
+			}
+		},
+		{
+			"id": "theo",
+			"name": "Theo Marsh",
+			"short_name": "Theo",
+			"age": 28,
+			"personality": "A quiet bookshop clerk. His partner of six years moved abroad and ended things over the phone. He still orders her drink out of habit.",
+			"first_day": 2,
+			"favorite_drinks": [
+				"matcha_latte",
+				"latte"
+			],
+			"favorite_foods": [
+				"cookie"
+			],
+			"food_chance": 0.25,
+			"favorite_chance": 0.8,
+			"favorites_after": {
+				"chapters": 3,
+				"drinks": [
+					"hot_chocolate"
+				]
+			},
+			"look": {
+				"skin": "#d9ab8a",
+				"hair": "#6b4a32",
+				"hair_style": "short",
+				"eyes": "#3e5a4a",
+				"outfit": "#5e6b5a",
+				"accent": "#c9a66b",
+				"bottom": "pants",
+				"bottom_color": "#2e3340",
+				"shoes": "#3a2c22",
+				"accessory": "scarf"
+			},
+			"lines": {
+				"first_visit": [
+					"Hi. Is it okay if I sit for a while? I won't take up much room.",
+					"Hello. It's warm in here. That's... good. Thanks."
+				],
+				"return_visit": [
+					"Hi. Same seat, if that's alright.",
+					"Hey. I brought a book this time. Progress.",
+					"Hi. I slept a little better last night. Thought you should know.",
+					"Hello. The shop was quiet today. It was nice to come somewhere warm.",
+					"Hey. I made it out of the flat. Small wins.",
+					"Hi. Is it strange that this feels like the easiest part of my day?"
+				],
+				"order": [
+					"Could I get {order}? ...Yeah. {Order}.",
+					"{order}, please. Thank you.",
+					"{order}, please. ...Thanks for not rushing me.",
+					"Um, {order}. Yes. That one.",
+					"Could I have {order}? Thank you.",
+					"{order}, please. I think I actually want it today."
+				],
+				"served": [
+					"Thanks. Really.",
+					"That smells like a better day than I'm having.",
+					"Thank you. It's nice to have something warm to hold.",
+					"Oh. That looks good. Thanks.",
+					"Thank you. You always make it look easy.",
+					"Thanks. I'll try to drink it while it's hot this time."
+				],
+				"thanks": [
+					"Thanks for letting me sit.",
+					"See you. Probably soon. I live upstairs from the bookshop, it's not far.",
+					"Thanks. That helped more than it should have.",
+					"I read thirty pages here today. That's new.",
+					"See you. Thanks for the quiet.",
+					"Thank you. Really. I mean it."
+				],
+				"weather": {
+					"rainy": "Rain's good for bookshops. People come in to wait it out and leave with a novel.",
+					"heavy_rain": "Nobody's buying books in this. Nobody's out at all.",
+					"sunny": "Sunny. Everyone's in the park in pairs. I'm hiding in here.",
+					"snowy": "Snow always makes the city sound like it's holding its breath."
+				}
+			}
+		},
+		{
+			"id": "mei",
+			"name": "Mei Ogawa",
+			"short_name": "Mei",
+			"age": 25,
+			"personality": "A primary-school teacher on a slow, happy Saturday date with Kai. Teases him constantly; laughs with her whole face.",
+			"couple": {
+				"partner": "kai",
+				"lead": true
+			},
+			"first_day": 2,
+			"visit_days": [
+				"Fri",
+				"Sat",
+				"Sun"
+			],
+			"favorite_drinks": [
+				"latte",
+				"matcha_latte"
+			],
+			"favorite_foods": [
+				"cheesecake",
+				"cookie"
+			],
+			"food_chance": 0.6,
+			"look": {
+				"skin": "#f3d4c0",
+				"hair": "#5a2c24",
+				"hair_style": "ponytail_low",
+				"eyes": "#5a3a2a",
+				"outfit": "#e8cfb0",
+				"accent": "#c07a62",
+				"bottom": "skirt",
+				"bottom_color": "#6a5a48",
+				"shoes": "#4a3a30",
+				"accessory": ""
+			},
+			"lines": {
+				"first_visit": [
+					"Two of us, please! Ooh, a window seat - he owes me nothing now.",
+					"Hello! It smells like toast and rain in here. I love it."
+				],
+				"return_visit": [
+					"Hello again! Our table's free? Perfect.",
+					"We're back. Don't let him order for me - he'll get it wrong on purpose.",
+					"We're back! He planned this, he just won't admit it.",
+					"Hello again! I've been craving your cakes all week.",
+					"Hi! Same table? We're creatures of habit now.",
+					"Hello! Kai said 'just a quick coffee'. We'll be here two hours."
+				],
+				"order": [
+					"Could I have {order}, please?",
+					"{order} for me, please. He'll pretend he isn't going to steal a bite.",
+					"{order}, please! And don't tell him how much I love it.",
+					"Could I have {order}? I'm sharing. Probably.",
+					"{order} for me! I've been thinking about it since breakfast.",
+					"Ooh - {order}, please. It's a treat day."
+				],
+				"served": [
+					"Oh, it's so pretty. Kai, look. Don't eat it yet.",
+					"Thank you! Photo first. Then sharing. Maybe.",
+					"Kai, look! It's so cute I could cry.",
+					"Thank you! I'm going to tell my whole class about this place.",
+					"Oh, it smells like a holiday.",
+					"Thank you! He's already eyeing it. Back off, Kai."
+				],
+				"thanks": [
+					"Thank you - this was the best part of our day.",
+					"We'll be back next weekend. That's a promise.",
+					"Thank you! You made our date perfect again.",
+					"We'll be back. He's already writing it in his notebook.",
+					"Thank you so much! Same time next weekend?",
+					"Best date spot in town. Don't tell anyone else."
+				],
+				"small_talk": [
+					"He thinks I didn't notice him practising his order on the walk here.",
+					"Our first date was in the rain too. He forgot his umbrella then as well.",
+					"He bought me flowers on the way and hid them under his coat. They're a bit squashed. I love them.",
+					"My class made me a card today. It said 'best teacher', spelled three different ways."
+				]
+			},
+			"couple_talk": [
+				[
+					"You have foam on your nose.",
+					"...Is it still there?"
+				],
+				[
+					"Next weekend, the botanical garden. No excuses.",
+					"Only if we come here after."
+				],
+				[
+					"Try mine. Okay, that's enough. That's enough!",
+					"You said try it."
+				],
+				[
+					"Do you think it's still raining?",
+					"I hope so. Then we have to stay longer."
+				],
+				[
+					"Did you write this date in your notebook?",
+					"...Maybe. With a little star."
+				],
+				[
+					"What are you drawing on that napkin?",
+					"Us. That's you. The one smiling."
+				],
+				[
+					"Can we stay until the rain stops?",
+					"Then we'll be here all night."
+				]
+			]
+		},
+		{
+			"id": "kai",
+			"name": "Kai Ishida",
+			"short_name": "Kai",
+			"age": 26,
+			"personality": "A quiet bicycle mechanic who plans every date in a notebook and still gets nervous ordering in front of Mei.",
+			"couple": {
+				"partner": "mei",
+				"lead": false
+			},
+			"first_day": 2,
+			"visit_days": [
+				"Fri",
+				"Sat",
+				"Sun"
+			],
+			"favorite_drinks": [
+				"americano",
+				"hot_chocolate"
+			],
+			"favorite_foods": [
+				"croissant"
+			],
+			"food_chance": 0.4,
+			"look": {
+				"skin": "#e6c2a4",
+				"hair": "#23201f",
+				"hair_style": "short",
+				"eyes": "#3a2e28",
+				"outfit": "#c98a4a",
+				"accent": "#f2efe6",
+				"bottom": "pants",
+				"bottom_color": "#3a4a6a",
+				"shoes": "#e9e3d8",
+				"accessory": ""
+			},
+			"lines": {
+				"first_visit": [
+					"Hi. Um. Two, please. Thank you.",
+					"Hello. She picked this place. She's good at picking places."
+				],
+				"return_visit": [
+					"Hi again. Same table, if that's okay.",
+					"Hello. I've been looking forward to this all week.",
+					"Hi. She's choosing the table. I'm choosing to agree.",
+					"Hello again. I fixed eleven bikes today. I've earned this.",
+					"Hi. I planned this week's date. It's... here again. She said yes.",
+					"Hello. Thank you for remembering us."
+				],
+				"order": [
+					"{order}, please. Thank you.",
+					"Could I get {order}? ...Did I say that right?",
+					"{order}, please. ...That came out fine, right?",
+					"Um, {order}. Thank you.",
+					"Could I have {order}? She told me to try something new.",
+					"{order}, please. She'll steal some anyway."
+				],
+				"served": [
+					"Thank you. That looks great.",
+					"Oh - thank you. She's going to want half.",
+					"Thank you. That's perfect.",
+					"Oh - wow. Thank you.",
+					"Thanks. I'm not sharing. ...Okay, I'm sharing.",
+					"That looks better than the picture in my head."
+				],
+				"thanks": [
+					"Thank you. Really.",
+					"See you next time.",
+					"Thank you. I'm writing 'perfect' in my notebook.",
+					"Thanks. We'll come back. She'll make sure of it.",
+					"Thank you. That was nice. Really nice.",
+					"Bye. Thank you for being patient with me."
+				],
+				"small_talk": [
+					"I wrote 'cafe, window seat' in my notebook. She doesn't know I plan these.",
+					"She laughs at my jokes. Even the bad ones. Especially the bad ones.",
+					"I'm going to ask her something important one day. Not today. But one day.",
+					"She says bike grease smells romantic. I think she's the only one."
+				]
+			}
+		},
+		{
+			"id": "june",
+			"name": "June Bell",
+			"short_name": "June",
+			"age": 72,
+			"personality": "A retired florist, married to Harold for forty-nine years. Still holds his hand under the table.",
+			"couple": {
+				"partner": "harold",
+				"lead": true
+			},
+			"first_day": 4,
+			"visit_days": [
+				"Tue",
+				"Thu",
+				"Sat"
+			],
+			"favorite_drinks": [
+				"black_tea",
+				"chai_latte"
+			],
+			"favorite_foods": [
+				"cheesecake",
+				"cinnamon_roll"
+			],
+			"food_chance": 0.7,
+			"look": {
+				"skin": "#f1d6c6",
+				"hair": "#ddd6df",
+				"hair_style": "bob",
+				"eyes": "#5a6a8a",
+				"outfit": "#8fa7c4",
+				"accent": "#f4ede3",
+				"bottom": "skirt",
+				"bottom_color": "#5a5a6e",
+				"shoes": "#4a3a30",
+				"accessory": "glasses"
+			},
+			"lines": {
+				"first_visit": [
+					"Good afternoon, dear. What a lovely little place. Harold, mind the step.",
+					"Hello! We've walked past so many times. Today we finally came in."
+				],
+				"return_visit": [
+					"Hello again, dear. Our usual table, if it's free.",
+					"There she is. We've been telling our neighbours about you.",
+					"Hello, dear! Harold wanted to come early. He'll pretend he didn't.",
+					"Good afternoon! Our little table by the window, if you please.",
+					"Hello again. The flowers on your counter are doing nicely, I see.",
+					"Hello, dear. We had a lovely walk here. Slowly, mind you."
+				],
+				"order": [
+					"{order}, please, dear.",
+					"I'll have {order}. One slice, two forks - he knows the rule.",
+					"{order}, please, dear. Harold will want a taste.",
+					"I'll have {order}, thank you. It's become a habit.",
+					"Could I have {order}? You make it just right.",
+					"{order}, please. And no hurry - we have all afternoon."
+				],
+				"served": [
+					"Oh, that's beautiful. Harold, look how she's done it.",
+					"Thank you, dear. Just like we used to have in Brighton.",
+					"Oh, lovely. You've a gentle hand, dear.",
+					"Thank you. Harold, mind, it's hot.",
+					"How beautiful. Just like a little bouquet.",
+					"Thank you, dear. You spoil us."
+				],
+				"thanks": [
+					"Thank you, dear. Same time next week.",
+					"Lovely, as always. Come along, Harold.",
+					"Thank you, dear. You've made two old people very happy.",
+					"Lovely afternoon. Come along, Harold - mind the step.",
+					"Thank you. We'll be back before you know it.",
+					"Bless you, dear. Don't work too hard."
+				],
+				"small_talk": [
+					"Forty-nine years. He still saves me the last bite.",
+					"I used to sell flowers on this street. It was a very different street.",
+					"He proposed with a daisy. I still have it, pressed in a book.",
+					"Every week he brings me one flower. Just one. Forty-nine years."
+				]
+			},
+			"couple_talk": [
+				[
+					"Your tie is crooked.",
+					"It's been crooked since 1976, June."
+				],
+				[
+					"Do you remember the tea room in Brighton?",
+					"The one with the terrible scones? Best day of my life."
+				],
+				[
+					"You're quiet today.",
+					"I'm listening to the rain with you."
+				],
+				[
+					"Last bite's yours.",
+					"You always say that. Then you take it."
+				],
+				[
+					"Do you remember our first dance?",
+					"I stepped on your feet twice. You married me anyway."
+				],
+				[
+					"Shall we take a slice of cake home for later?",
+					"You read my mind, June."
+				]
+			]
+		},
+		{
+			"id": "harold",
+			"name": "Harold Bell",
+			"short_name": "Harold",
+			"age": 74,
+			"personality": "A retired postman with a dry sense of humour. He pretends to grumble about cafés and loves every minute.",
+			"couple": {
+				"partner": "june",
+				"lead": false
+			},
+			"first_day": 4,
+			"visit_days": [
+				"Tue",
+				"Thu",
+				"Sat"
+			],
+			"favorite_drinks": [
+				"black_tea",
+				"americano"
+			],
+			"favorite_foods": [
+				"croissant"
+			],
+			"food_chance": 0.3,
+			"look": {
+				"skin": "#ecc8ae",
+				"hair": "#e6e2dc",
+				"hair_style": "short",
+				"eyes": "#4a5a6a",
+				"outfit": "#7a8a6a",
+				"accent": "#d8c49a",
+				"bottom": "pants",
+				"bottom_color": "#4a4440",
+				"shoes": "#2a2220",
+				"accessory": ""
+			},
+			"lines": {
+				"first_visit": [
+					"Afternoon. She dragged me in. I'm glad she did.",
+					"Hello there. Is it always this cosy, or is it the rain?"
+				],
+				"return_visit": [
+					"Afternoon. We're back, as threatened.",
+					"Hello again. Same table. She insists.",
+					"Afternoon. She said 'just a cup of tea'. We'll be here an hour.",
+					"Hello again. I told the neighbours this place is overrated. Keeps it quiet.",
+					"Afternoon, love. Same table. Same wife. Lucky man.",
+					"Hello. My knee says it'll rain. My knee is never wrong."
+				],
+				"order": [
+					"{order}, please. Nothing fancy.",
+					"I'll take {order}. Thank you, love.",
+					"{order}, please. I'll steal from hers as well.",
+					"{order}, love. Thank you kindly.",
+					"I'll have {order}. Don't tell my doctor.",
+					"Could I get {order}? Nothing complicated, I'm old."
+				],
+				"served": [
+					"Ah, thank you. That'll do nicely.",
+					"Much obliged.",
+					"Ah, lovely. Better than the tea at the post office, I'll tell you that.",
+					"Thank you, love. That's the stuff.",
+					"Very nice. She'll want half.",
+					"Much obliged. You've done it properly."
+				],
+				"thanks": [
+					"Thank you. Best cup in town - don't tell the bakery.",
+					"Cheers, love. See you Thursday.",
+					"Thank you, love. I'll grumble about it later, but I loved it.",
+					"Cheers. See you soon - she insists.",
+					"Lovely. Right, June, home before the rain gets ideas.",
+					"Thank you. Best part of the week, this."
+				],
+				"small_talk": [
+					"Thirty-two years delivering letters on this street. Never once came in here. Fool.",
+					"She still laughs at my jokes. I think she's being kind.",
+					"I wrote her a letter every day the summer we met. Delivered them myself. Perks of the job.",
+					"She remembers every anniversary. I remember where we parked. Teamwork."
+				]
+			}
+		}
+	]
+}

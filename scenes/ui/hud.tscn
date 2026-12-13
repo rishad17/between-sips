@@ -1,0 +1,358 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/hud_icon.gd" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="3_dialogue"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StatusPanel" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 600.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="Row" type="HBoxContainer" parent="Root/StatusPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="DateIcon" type="Control" parent="Root/StatusPanel/Row"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 0
+
+[node name="DateLabel" type="Label" parent="Root/StatusPanel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"HudValue"
+text = "Mon, Apr 21"
+
+[node name="Separator1" type="ColorRect" parent="Root/StatusPanel/Row"]
+custom_minimum_size = Vector2(1, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.86, 0.68, 0.42, 0.35)
+
+[node name="ClockIcon" type="Control" parent="Root/StatusPanel/Row"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 1
+
+[node name="TimeLabel" type="Label" parent="Root/StatusPanel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_type_variation = &"HudValue"
+text = "5:30 PM"
+
+[node name="Separator2" type="ColorRect" parent="Root/StatusPanel/Row"]
+custom_minimum_size = Vector2(1, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.86, 0.68, 0.42, 0.35)
+
+[node name="WeatherIcon" type="Control" parent="Root/StatusPanel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 5
+
+[node name="WeatherLabel" type="Label" parent="Root/StatusPanel/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudValue"
+text = "Rainy"
+
+[node name="OrdersPanel" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 98.0
+offset_right = 330.0
+offset_bottom = 170.0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Root/OrdersPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Root/OrdersPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="CupIcon" type="Control" parent="Root/OrdersPanel/VBox/Header"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 11
+
+[node name="Title" type="Label" parent="Root/OrdersPanel/VBox/Header"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Orders"
+
+[node name="Line" type="ColorRect" parent="Root/OrdersPanel/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.86, 0.68, 0.42, 0.3)
+
+[node name="OrdersEmpty" type="Label" parent="Root/OrdersPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "No orders yet"
+
+[node name="OrderTickets" type="VBoxContainer" parent="Root/OrdersPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="TopRight" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -560.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 82.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="ReputationPanel" type="PanelContainer" parent="Root/TopRight"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="Row" type="HBoxContainer" parent="Root/TopRight/ReputationPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Caption" type="Label" parent="Root/TopRight/ReputationPanel/Row"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Reputation"
+
+[node name="Stars" type="HBoxContainer" parent="Root/TopRight/ReputationPanel/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 2
+
+[node name="Star1" type="Control" parent="Root/TopRight/ReputationPanel/Row/Stars"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 9
+
+[node name="Star2" type="Control" parent="Root/TopRight/ReputationPanel/Row/Stars"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 9
+
+[node name="Star3" type="Control" parent="Root/TopRight/ReputationPanel/Row/Stars"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 9
+
+[node name="Star4" type="Control" parent="Root/TopRight/ReputationPanel/Row/Stars"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 9
+
+[node name="Star5" type="Control" parent="Root/TopRight/ReputationPanel/Row/Stars"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 9
+
+[node name="MoneyPanel" type="PanelContainer" parent="Root/TopRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="Row" type="HBoxContainer" parent="Root/TopRight/MoneyPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="CoinIcon" type="Control" parent="Root/TopRight/MoneyPanel/Row"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 8
+
+[node name="MoneyLabel" type="Label" parent="Root/TopRight/MoneyPanel/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HudValue"
+theme_override_font_sizes/font_size = 27
+text = "125"
+horizontal_alignment = 2
+
+[node name="GoalsPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -404.0
+offset_top = 98.0
+offset_right = -24.0
+offset_bottom = 250.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Root/GoalsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Root/GoalsPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="StarIcon" type="Control" parent="Root/GoalsPanel/VBox/Header"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("2_icon")
+icon = 9
+accent = Color(0.945, 0.741, 0.337, 1)
+
+[node name="Title" type="Label" parent="Root/GoalsPanel/VBox/Header"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Today's Goals"
+
+[node name="Line" type="ColorRect" parent="Root/GoalsPanel/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.86, 0.68, 0.42, 0.3)
+
+[node name="GoalList" type="VBoxContainer" parent="Root/GoalsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ActionBar" type="HBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -90.0
+offset_right = 930.0
+offset_bottom = -30.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Toast" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 104.0
+offset_right = 300.0
+offset_bottom = 156.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"ToastPanel"
+
+[node name="ToastLabel" type="Label" parent="Root/Toast"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Message"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BottomLeft" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -132.0
+offset_right = 300.0
+offset_bottom = -90.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = -8
+alignment = 2
+
+[node name="FpsLabel" type="Label" parent="Root/BottomLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "60 FPS"
+
+[node name="HintLabel" type="Label" parent="Root/BottomLeft"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Click guests to take and serve orders  ·  Esc  Pause"
+
+[node name="DialogueBox" parent="Root" instance=ExtResource("3_dialogue")]
+unique_name_in_owner = true
+layout_mode = 1

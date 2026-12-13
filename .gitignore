@@ -1,0 +1,13 @@
+# Godot 4
+.godot/
+*.translation
+# Exports: only the web build is committed (Vercel serves it from GitHub)
+build/*
+!build/web/
+build/web/*.import
+build/web/.vercel
+build/web/.vercelignore
+export/
+*.tmp
+# Vercel CLI link
+.vercel

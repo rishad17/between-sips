@@ -1,0 +1,249 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/cafe/cafe_environment.tscn" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="3_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/credits_panel.tscn" id="4_credits"]
+
+[sub_resource type="Gradient" id="Gradient_shade"]
+offsets = PackedFloat32Array(0, 0.42, 0.72)
+colors = PackedColorArray(0.06, 0.04, 0.03, 0.96, 0.06, 0.04, 0.03, 0.9, 0.06, 0.04, 0.03, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shade"]
+gradient = SubResource("Gradient_shade")
+width = 256
+height = 8
+
+[node name="MainMenu" type="Node"]
+script = ExtResource("1_menu")
+
+[node name="Environment" parent="." instance=ExtResource("2_env")]
+follow_game_state = false
+preview_hour = 19.5
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftShade" type="TextureRect" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_shade")
+expand_mode = 1
+
+[node name="TitleBlock" type="VBoxContainer" parent="UI/Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 130.0
+offset_top = 120.0
+offset_right = 900.0
+offset_bottom = 1000.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="UI/Root/TitleBlock"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Between Sips"
+
+[node name="Tagline" type="Label" parent="UI/Root/TitleBlock"]
+layout_mode = 2
+theme_type_variation = &"TaglineLabel"
+text = "Every cup has a story. Every person has a reason."
+
+[node name="OrnamentRow" type="HBoxContainer" parent="UI/Root/TitleBlock"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Ornament" type="ColorRect" parent="UI/Root/TitleBlock/OrnamentRow"]
+custom_minimum_size = Vector2(300, 2)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.86, 0.68, 0.42, 0.55)
+
+[node name="Spacer" type="Control" parent="UI/Root/TitleBlock"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="VBoxContainer" parent="UI/Root/TitleBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 2
+
+[node name="NewGameButton" type="Button" parent="UI/Root/TitleBlock/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TitleMenuButton"
+text = "New Game"
+alignment = 0
+
+[node name="ContinueButton" type="Button" parent="UI/Root/TitleBlock/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TitleMenuButton"
+text = "Continue"
+alignment = 0
+
+[node name="ContinueHintMargin" type="MarginContainer" parent="UI/Root/TitleBlock/Buttons"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 29
+theme_override_constants/margin_top = -6
+theme_override_constants/margin_bottom = 6
+
+[node name="ContinueHint" type="Label" parent="UI/Root/TitleBlock/Buttons/ContinueHintMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "No saved café yet"
+
+[node name="LoadButton" type="Button" parent="UI/Root/TitleBlock/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TitleMenuButton"
+text = "Load Game"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="UI/Root/TitleBlock/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TitleMenuButton"
+text = "Settings"
+alignment = 0
+
+[node name="CreditsButton" type="Button" parent="UI/Root/TitleBlock/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TitleMenuButton"
+text = "Credits"
+alignment = 0
+
+[node name="ExitButton" type="Button" parent="UI/Root/TitleBlock/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TitleMenuButton"
+text = "Quit"
+alignment = 0
+
+[node name="Footer" type="Label" parent="UI/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 158.0
+offset_top = -64.0
+offset_right = 760.0
+offset_bottom = -30.0
+grow_vertical = 0
+theme_type_variation = &"MutedLabel"
+text = "v0.2.0  ·  early build, placeholder art"
+
+[node name="SettingsPanel" parent="UI/Root" instance=ExtResource("3_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="CreditsPanel" parent="UI/Root" instance=ExtResource("4_credits")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ConfirmNewGame" type="Control" parent="UI/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="UI/Root/ConfirmNewGame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.02, 0.6)
+
+[node name="Center" type="CenterContainer" parent="UI/Root/ConfirmNewGame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="UI/Root/ConfirmNewGame/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_type_variation = &"PaperPanel"
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/ConfirmNewGame/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="UI/Root/ConfirmNewGame/Center/Panel/VBox"]
+layout_mode = 2
+theme_type_variation = &"PaperHeader"
+text = "Start a new café?"
+
+[node name="Message" type="Label" parent="UI/Root/ConfirmNewGame/Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+theme_type_variation = &"PaperLabel"
+text = "Your saved café will be replaced."
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="UI/Root/ConfirmNewGame/Center/Panel/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="UI/Root/ConfirmNewGame/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="CancelNewButton" type="Button" parent="UI/Root/ConfirmNewGame/Center/Panel/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+text = "Keep my café"
+
+[node name="ConfirmNewButton" type="Button" parent="UI/Root/ConfirmNewGame/Center/Panel/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+text = "Start fresh"

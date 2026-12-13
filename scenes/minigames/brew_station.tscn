@@ -1,0 +1,193 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/minigames/brew_station.gd" id="1_brew"]
+[ext_resource type="Script" path="res://scripts/minigames/cup_preview.gd" id="2_preview"]
+[ext_resource type="Script" path="res://scripts/minigames/timing_meter.gd" id="3_meter"]
+
+[node name="BrewStation" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_brew")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.02, 0.5)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -410.0
+offset_right = 640.0
+offset_bottom = 410.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"PaperPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/Panel/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PaperHeader"
+text = "Brewing Station"
+
+[node name="CloseButton" type="Button" parent="Root/Panel/VBox/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+text = "Close  (Esc)"
+
+[node name="Line" type="ColorRect" parent="Root/Panel/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.776, 0.639, 0.486, 0.5)
+
+[node name="Body" type="HBoxContainer" parent="Root/Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="OrdersColumn" type="VBoxContainer" parent="Root/Panel/VBox/Body"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OrdersTitle" type="Label" parent="Root/Panel/VBox/Body/OrdersColumn"]
+layout_mode = 2
+theme_type_variation = &"PaperSection"
+text = "Orders to prepare"
+
+[node name="OrderList" type="VBoxContainer" parent="Root/Panel/VBox/Body/OrdersColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EmptyLabel" type="Label" parent="Root/Panel/VBox/Body/OrdersColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+theme_type_variation = &"PaperMuted"
+text = "No orders yet. Guests with a golden ! bubble are ready to order: click them in the café."
+autowrap_mode = 3
+
+[node name="RecipeColumn" type="VBoxContainer" parent="Root/Panel/VBox/Body"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CupPreview" type="Control" parent="Root/Panel/VBox/Body/RecipeColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_preview")
+
+[node name="RecipeName" type="Label" parent="Root/Panel/VBox/Body/RecipeColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperSection"
+text = "Brewing Station"
+horizontal_alignment = 1
+
+[node name="RecipeInfo" type="Label" parent="Root/Panel/VBox/Body/RecipeColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperMuted"
+text = "Pick an order to see its recipe."
+horizontal_alignment = 1
+
+[node name="StepList" type="VBoxContainer" parent="Root/Panel/VBox/Body/RecipeColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="StationColumn" type="VBoxContainer" parent="Root/Panel/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="StationTitle" type="Label" parent="Root/Panel/VBox/Body/StationColumn"]
+layout_mode = 2
+theme_type_variation = &"PaperSection"
+text = "Station"
+
+[node name="ToolGrid" type="GridContainer" parent="Root/Panel/VBox/Body/StationColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="ActionArea" type="VBoxContainer" parent="Root/Panel/VBox/Body/StationColumn"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StepProgress" type="ProgressBar" parent="Root/Panel/VBox/Body/StationColumn/ActionArea"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+show_percentage = false
+
+[node name="TimingMeter" type="Control" parent="Root/Panel/VBox/Body/StationColumn/ActionArea"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_meter")
+
+[node name="StopButton" type="Button" parent="Root/Panel/VBox/Body/StationColumn/ActionArea"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_type_variation = &"PaperButton"
+text = "Stop!  (Space)"
+
+[node name="HintLabel" type="Label" parent="Root/Panel/VBox/Body/StationColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_type_variation = &"PaperLabel"
+text = "Choose an order on the left."
+autowrap_mode = 3
+
+[node name="Line2" type="ColorRect" parent="Root/Panel/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0.776, 0.639, 0.486, 0.5)
+
+[node name="ReadyLabel" type="Label" parent="Root/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+theme_type_variation = &"PaperMuted"
+text = "Nothing waiting on the counter yet."
+autowrap_mode = 3

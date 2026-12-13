@@ -1,0 +1,174 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/cafe/cafe_environment.gd" id="1_env"]
+[ext_resource type="Script" path="res://scripts/cafe/outside_view.gd" id="2_outside"]
+[ext_resource type="Shader" path="res://shaders/rain.gdshader" id="3_rain"]
+[ext_resource type="Script" path="res://scripts/cafe/cafe_interior.gd" id="4_interior"]
+[ext_resource type="Script" path="res://scripts/cafe/hanging_decor.gd" id="5_hanging"]
+[ext_resource type="Script" path="res://scripts/cafe/cafe_furniture.gd" id="6_furniture"]
+[ext_resource type="Script" path="res://scripts/cafe/cafe_counter.gd" id="7_counter"]
+[ext_resource type="Script" path="res://scripts/cafe/steam_wisp.gd" id="8_steam"]
+[ext_resource type="Script" path="res://scripts/cafe/cafe_lighting.gd" id="9_lighting"]
+[ext_resource type="Script" path="res://scripts/cafe/cafe_foreground.gd" id="10_foreground"]
+[ext_resource type="Script" path="res://scripts/cafe/chalkboard_menu.gd" id="11_chalk"]
+[ext_resource type="Script" path="res://scripts/cafe/curtains.gd" id="12_curtains"]
+[ext_resource type="Script" path="res://scripts/decor/decor_spawner.gd" id="13_decor"]
+[ext_resource type="Script" path="res://scripts/cafe/suzene_behind_counter.gd" id="14_suzene"]
+[ext_resource type="Script" path="res://scripts/cafe/keepsake.gd" id="15_keepsake"]
+[ext_resource type="Script" path="res://scripts/cafe/cafe_cat.gd" id="16_cat"]
+[ext_resource type="Script" path="res://scripts/cafe/cafe_tables.gd" id="17_tables"]
+[ext_resource type="Shader" path="res://shaders/anime_look.gdshader" id="18_anime"]
+[ext_resource type="Shader" path="res://shaders/smooth_edges.gdshader" id="19_smooth"]
+[ext_resource type="Script" path="res://scripts/cafe/counter_glass.gd" id="20_glass"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rain"]
+shader = ExtResource("3_rain")
+shader_parameter/rect_size = Vector2(1060, 670)
+shader_parameter/intensity = 0.6
+shader_parameter/speed = 1.0
+shader_parameter/wind = 0.12
+shader_parameter/rain_color = Color(0.83, 0.87, 0.99, 1)
+shader_parameter/opacity = 0.48
+shader_parameter/mist = 0.06
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_anime"]
+shader = ExtResource("18_anime")
+shader_parameter/calm_rect = Vector4(0.4427, 0.1019, 0.5313, 0.5833)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_anime_counter"]
+shader = ExtResource("18_anime")
+shader_parameter/group_mode = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_smooth"]
+shader = ExtResource("19_smooth")
+
+[node name="CafeEnvironment" type="Node2D"]
+script = ExtResource("1_env")
+
+[node name="OutsideView" type="Node2D" parent="."]
+script = ExtResource("2_outside")
+
+[node name="Rain" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_rain")
+offset_left = 830.0
+offset_top = 90.0
+offset_right = 1890.0
+offset_bottom = 760.0
+mouse_filter = 2
+
+[node name="Interior" type="Node2D" parent="."]
+script = ExtResource("4_interior")
+
+[node name="ChalkboardMenu" type="Node2D" parent="."]
+script = ExtResource("11_chalk")
+
+[node name="Curtains" type="Node2D" parent="."]
+script = ExtResource("12_curtains")
+
+[node name="WallDecor" type="Node2D" parent="."]
+
+[node name="Keepsakes" type="Node2D" parent="."]
+
+[node name="FamilyPhoto" type="Node2D" parent="Keepsakes"]
+position = Vector2(560, 522)
+script = ExtResource("15_keepsake")
+kind = "photo"
+
+[node name="RecipeBook" type="Node2D" parent="Keepsakes"]
+position = Vector2(505, 318)
+script = ExtResource("15_keepsake")
+kind = "book"
+
+[node name="HangingDecor" type="Node2D" parent="."]
+script = ExtResource("5_hanging")
+
+[node name="SillDecor" type="Node2D" parent="."]
+
+[node name="AnimeBackBuffer" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="AnimeLook" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_anime")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="FurnitureBack" type="Node2D" parent="."]
+script = ExtResource("6_furniture")
+part = 1
+
+[node name="Hazel" type="Node2D" parent="FurnitureBack"]
+position = Vector2(1138, 762)
+script = ExtResource("16_cat")
+
+[node name="BenchCustomers" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="FloorCustomers" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Tables" type="Node" parent="FloorCustomers"]
+script = ExtResource("17_tables")
+
+[node name="Suzanne" type="Node2D" parent="."]
+position = Vector2(700, 1010)
+script = ExtResource("14_suzene")
+
+[node name="CounterGroup" type="CanvasGroup" parent="."]
+material = SubResource("ShaderMaterial_anime_counter")
+
+[node name="Counter" type="Node2D" parent="CounterGroup"]
+script = ExtResource("7_counter")
+
+[node name="CounterDecor" type="Node2D" parent="CounterGroup"]
+
+[node name="CounterGlass" type="Node2D" parent="."]
+script = ExtResource("20_glass")
+
+[node name="Steam" type="Node2D" parent="."]
+
+[node name="EspressoLeft" type="Node2D" parent="Steam"]
+position = Vector2(378, 740)
+script = ExtResource("8_steam")
+height = 38.0
+strength = 0.22
+
+[node name="EspressoRight" type="Node2D" parent="Steam"]
+position = Vector2(466, 740)
+script = ExtResource("8_steam")
+height = 34.0
+strength = 0.18
+
+[node name="PourOver" type="Node2D" parent="Steam"]
+position = Vector2(808, 644)
+script = ExtResource("8_steam")
+height = 52.0
+
+[node name="Kettle" type="Node2D" parent="Steam"]
+position = Vector2(820, 684)
+script = ExtResource("8_steam")
+height = 30.0
+sway = 4.0
+strength = 0.2
+
+[node name="Lighting" type="Node2D" parent="."]
+script = ExtResource("9_lighting")
+
+[node name="Foreground" type="Node2D" parent="."]
+script = ExtResource("10_foreground")
+
+[node name="SmoothBackBuffer" type="BackBufferCopy" parent="."]
+copy_mode = 2
+
+[node name="SmoothEdges" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_smooth")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="DecorSpawner" type="Node" parent="."]
+script = ExtResource("13_decor")
+wall_layer = NodePath("../WallDecor")
+sill_layer = NodePath("../SillDecor")
+counter_layer = NodePath("../CounterGroup/CounterDecor")
+floor_layer = NodePath("../FloorCustomers")

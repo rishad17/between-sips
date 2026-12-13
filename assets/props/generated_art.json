@@ -1,0 +1,9 @@
+{
+	"files": [
+		"family_photo.png",
+		"family_photo_large.png",
+		"hazel.png",
+		"hazel_awake.png"
+	],
+	"_comment": "TEMPORARY painted art (tools/paint_family_photo.py). Real art replaces these files; see ART_ASSETS.md."
+}
