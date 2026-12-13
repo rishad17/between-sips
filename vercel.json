@@ -3,5 +3,6 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "build/web"
+  "outputDirectory": "build/web",
+  "rewrites": [{ "source": "/admin", "destination": "/api/admin" }]
 }

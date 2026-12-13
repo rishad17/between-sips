@@ -196,13 +196,14 @@ document.body.appendChild(r);
 })();
 </script>
 <script>
-// Visitor log, shown on the portfolio dashboard (www.rishadrahman.live/admin, Between Sips tab).
+// Visitor log, shown at /admin on this site (api/track.js and api/admin.js).
 // One beacon when the game opens (the server adds IP, location, browser and device), then
 // the active play time: counted while the tab is visible and the player did something in the
-// last 5 minutes. Open the game once with ?notrack=1 to stop logging that browser (?track=1 undoes it).
+// last 5 minutes. Browsers logged in at /admin aren't counted; ?notrack=1 also stops logging a
+// browser (?track=1 undoes it).
 // Failures are silent and never affect the game.
 (function () {
-var URL_ = 'https://www.rishadrahman.live/api/game';
+var URL_ = '/api/track';
 var IDLE_MS = 300000;
 try {
 var q = new URLSearchParams(location.search);
@@ -214,10 +215,9 @@ if (['localhost', '127.0.0.1', ''].indexOf(location.hostname) >= 0) return;
 function send(data) {
 try {
 var body = JSON.stringify(data);
-// text/plain: a simple cross-site request, no CORS preflight.
 var blob = new Blob([body], { type: 'text/plain' });
 if (!(navigator.sendBeacon && navigator.sendBeacon(URL_, blob))) {
-fetch(URL_, { method: 'POST', body: body, mode: 'no-cors', keepalive: true }).catch(function () {});
+fetch(URL_, { method: 'POST', body: body, keepalive: true }).catch(function () {});
 }
 } catch (e) {}
 }
@@ -295,7 +295,7 @@ platformVersion: h.platformVersion
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":30853984,"index.wasm":43682606},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":30854064,"index.wasm":43682606},"focusCanvas":true,"gdextensionLibs":[],"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
