@@ -66,6 +66,22 @@ func _ready() -> void:
 	else:
 		apply_atmosphere(preview_hour, preview_weather, true)
 	_next_lightning = randf_range(8.0, 20.0)
+	Settings.settings_changed.connect(_apply_graphics_quality)
+	_apply_graphics_quality()
+
+
+## Graphics tiers (Settings.get_graphics_tier): High has every effect. Medium turns off
+## the full-screen edge-smoothing pass. Low also skips the anime pass's outline search,
+## keeping its cel bands and warm grade, so the café still looks like itself.
+func _apply_graphics_quality() -> void:
+	var tier: int = Settings.get_graphics_tier()
+	var anime := get_node_or_null("AnimeLook") as CanvasItem
+	if anime != null and anime.material is ShaderMaterial:
+		(anime.material as ShaderMaterial).set_shader_parameter("lines_enabled", tier < 2)
+	for node_name in ["SmoothBackBuffer", "SmoothEdges"]:
+		var node := get_node_or_null(node_name) as CanvasItem
+		if node != null:
+			node.visible = tier < 1
 
 
 ## Builds the snow, glass-droplet and lightning layers over the window.

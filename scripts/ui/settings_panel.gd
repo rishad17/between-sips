@@ -18,6 +18,7 @@ const VOLUME_ROWS := [
 @onready var _fps: CheckBox = %FpsCheck
 @onready var _close_button: Button = %CloseButton
 
+var _graphics_buttons: Array[Button] = []
 var _sliders := {}
 var _speed_buttons: Array[Button] = []
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	_add_text_speed_row()
 	_fullscreen.toggled.connect(Settings.set_fullscreen)
 	_fps.toggled.connect(Settings.set_show_fps)
+	_add_graphics_row()
 	_close_button.pressed.connect(close)
 	AudioManager.wire_buttons(self)
 
@@ -43,6 +45,7 @@ func open() -> void:
 		Settings.fullscreen = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_fullscreen.set_pressed_no_signal(Settings.fullscreen)
 	_fps.set_pressed_no_signal(Settings.show_fps)
+	_update_graphics_buttons()
 	_update_speed_buttons()
 	show()
 	modulate.a = 0.0
@@ -121,6 +124,42 @@ func _add_text_speed_row() -> void:
 		_speed_buttons.append(button)
 	_rows.add_child(row)
 	_update_speed_buttons()
+
+
+## Graphics: Auto / High / Medium / Low. Auto shows the tier it settled on.
+func _add_graphics_row() -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var label := Label.new()
+	label.text = "Graphics"
+	label.theme_type_variation = &"PaperLabel"
+	label.custom_minimum_size = Vector2(210, 0)
+	row.add_child(label)
+	var group := ButtonGroup.new()
+	for i in Settings.GRAPHICS_NAMES.size():
+		var button := Button.new()
+		button.toggle_mode = true
+		button.button_group = group
+		button.theme_type_variation = &"PaperButton"
+		button.focus_mode = Control.FOCUS_NONE
+		button.custom_minimum_size = Vector2(92, 36)
+		button.pressed.connect(func() -> void:
+			Settings.set_graphics(i)
+			_update_graphics_buttons())
+		row.add_child(button)
+		_graphics_buttons.append(button)
+	_rows.add_child(row)
+	_update_graphics_buttons()
+
+
+func _update_graphics_buttons() -> void:
+	for i in _graphics_buttons.size():
+		var button := _graphics_buttons[i]
+		button.set_pressed_no_signal(i == Settings.graphics)
+		button.text = Settings.GRAPHICS_NAMES[i]
+	if Settings.graphics == Settings.Graphics.AUTO:
+		_graphics_buttons[0].text = "Auto (%s)" % Settings.GRAPHICS_NAMES[Settings.auto_tier + 1]
+		_graphics_buttons[0].custom_minimum_size.x = 150
 
 
 func _update_speed_buttons() -> void:

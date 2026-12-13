@@ -31,6 +31,9 @@ uniform vec4 calm_rect = vec4(0.0);
 uniform float calm_line_scale = 3.0;    // Line threshold multiplier inside calm_rect.
 // CanvasGroup mode: the buffer has transparency; keep it and outline the silhouette.
 uniform bool group_mode = false;
+// Low graphics (phones): skip the outline search, keeping the cel bands and the grade.
+// 1 texture read per pixel instead of 5.
+uniform bool lines_enabled = true;
 
 // Four diagonal neighbours: with linear filtering at 1.6 px they also cover
 // the straight directions, at half the cost of eight samples.
@@ -69,13 +72,15 @@ void fragment() {
 	float brightest = 0.0;
 	float most_alpha = 0.0;
 	vec3 edge_col = col;
-	for (int i = 0; i < 4; i++) {
-		vec4 n = read(SCREEN_UV + OFFSETS[i] * px);
-		float nl = group_mode ? luma(n.rgb) * step(0.5, n.a) : luma(n.rgb);
-		brightest = max(brightest, nl);
-		if (n.a > most_alpha) {
-			most_alpha = n.a;
-			edge_col = n.rgb;
+	if (lines_enabled) {
+		for (int i = 0; i < 4; i++) {
+			vec4 n = read(SCREEN_UV + OFFSETS[i] * px);
+			float nl = group_mode ? luma(n.rgb) * step(0.5, n.a) : luma(n.rgb);
+			brightest = max(brightest, nl);
+			if (n.a > most_alpha) {
+				most_alpha = n.a;
+				edge_col = n.rgb;
+			}
 		}
 	}
 	float threshold = calm ? line_threshold * calm_line_scale : line_threshold;

@@ -17,6 +17,25 @@
 </style>
 <script>
 (function () {
+  // Drawing sharpness. Phones start at most 2x the page size (their screens are 2.5-3x);
+  // the game lowers it per graphics tier with __setPixelRatioCap (Settings.apply_graphics).
+  // 0 means no cap (PC on High).
+  var pixelCap = matchMedia('(pointer:coarse)').matches ? 2.0 : 0;
+  try {
+    var desc = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') ||
+      Object.getOwnPropertyDescriptor(Window.prototype, 'devicePixelRatio');
+    if (desc && desc.get) {
+      Object.defineProperty(window, 'devicePixelRatio', {
+        configurable: true,
+        get: function () { var r = desc.get.call(window); return pixelCap > 0 ? Math.min(r, pixelCap) : r; }
+      });
+      window.__setPixelRatioCap = function (cap) {
+        if (cap === pixelCap) return;
+        pixelCap = cap;
+        dispatchEvent(new Event('resize'));
+      };
+    }
+  } catch (e) {}
   // Every AudioContext the engine creates, so a tap can unlock it straight away.
   // iPhone Safari only unlocks sound inside the tap itself; Godot resumes it a frame later.
   var contexts = [];
