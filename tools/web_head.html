@@ -1,0 +1,88 @@
+<!-- Source of the Web export preset's "Head Include" (export_presets.cfg, html/head_include).
+     After editing, run:  python tools/set_web_head.py   then export the Web preset.
+     Use single quotes only: the preset stores this text inside double quotes. -->
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='mobile-web-app-capable' content='yes'>
+<style>
+#rotate-hint,#tap-start{position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;background:#1a110d;color:#f3e2c7;font-family:Georgia,serif;padding:32px;box-sizing:border-box}
+#rotate-hint{display:none;z-index:101;font-size:20px;font-weight:600;line-height:1.5}
+@media (orientation:portrait) and (pointer:coarse){#rotate-hint{display:flex}}
+#tap-start{display:flex;z-index:100;cursor:pointer;background:radial-gradient(circle at 50% 40%,#4a2e20,#1a110d 70%)}
+#tap-start h1{font-weight:400;font-style:italic;font-size:clamp(36px,8vw,84px);margin:0 0 6px;color:#f8edda}
+#tap-start p{margin:0 0 34px;color:#dcae6a;font-style:italic;font-size:clamp(14px,2.2vw,20px)}
+#tap-start span{border:2px solid #dcae6a;border-radius:999px;padding:12px 34px;font-size:clamp(16px,2.6vw,24px);
+  color:#f8edda;animation:tap-pulse 1.8s ease-in-out infinite}
+@keyframes tap-pulse{50%{opacity:.55}}
+</style>
+<script>
+(function () {
+  // Every AudioContext the engine creates, so a tap can unlock it straight away.
+  // iPhone Safari only unlocks sound inside the tap itself; Godot resumes it a frame later.
+  var contexts = [];
+  ['AudioContext', 'webkitAudioContext'].forEach(function (name) {
+    var Orig = window[name];
+    if (!Orig) return;
+    var Wrapped = function () {
+      var c = new (Function.prototype.bind.apply(Orig, [null].concat([].slice.call(arguments))))();
+      contexts.push(c);
+      return c;
+    };
+    Wrapped.prototype = Orig.prototype;
+    window[name] = Wrapped;
+  });
+  // iPhone: play like media even with the ring/silent switch on (Safari 16.4+).
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+
+  var silentPlayed = false;
+  function unlockAudio() {
+    contexts.forEach(function (c) {
+      if (c.state !== 'running') { try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    });
+    if (!silentPlayed) { // older iPhones: a silent <audio> moves the page to the media channel
+      silentPlayed = true;
+      try {
+        var a = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');
+        a.setAttribute('playsinline', '');
+        var q = a.play(); if (q && q.catch) q.catch(function () {});
+      } catch (e) {}
+    }
+  }
+  function goFullscreen() {
+    var e = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    var r = e.requestFullscreen || e.webkitRequestFullscreen; // not on iPhone: use Add to Home Screen
+    if (!r) return;
+    try {
+      var p = r.call(e, { navigationUI: 'hide' });
+      if (p && p.then) p.then(function () {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {});
+      }).catch(function () {});
+    } catch (x) {}
+  }
+  var started = false;
+  function onGesture() {
+    unlockAudio(); // on every gesture: the engine may create its audio after the first tap
+    if (!started) {
+      started = true;
+      goFullscreen();
+      var s = document.getElementById('tap-start');
+      if (s) s.remove();
+    }
+  }
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (t) { addEventListener(t, onGesture, true); });
+
+  addEventListener('DOMContentLoaded', function () {
+    var touch = matchMedia('(pointer:coarse)').matches;
+    var s = document.createElement('div');
+    s.id = 'tap-start';
+    s.innerHTML = '<h1>Between Sips</h1><p>Every cup has a story. Every person has a reason.</p><span>' +
+      (touch ? 'Tap to start' : 'Click to start') + '</span>';
+    document.body.appendChild(s);
+    var r = document.createElement('div');
+    r.id = 'rotate-hint';
+    r.innerHTML = 'Between Sips<br><br>Turn your phone sideways to play &#8635;';
+    document.body.appendChild(r);
+  });
+})();
+</script>
