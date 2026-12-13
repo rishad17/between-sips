@@ -73,13 +73,99 @@ class Piece extends Node2D:
 	var table := {}
 	var seat := {}
 	var cushion := Color.WHITE
+	## Phones: like PlaceholderLayer, each piece is drawn once into a small
+	## off-screen image and shown as one draw call (tables re-bake when a cup
+	## or plate changes). PCs draw live.
+	var is_bake_copy := false
+	var _bake_viewport: SubViewport
+	var _bake_copy: Piece
+	var _bake_rect := Rect2()
+	var _bake_ready := false
+	var _bake_queued := false
+	var _baked_key := 0
+	var _showing_bake := false
 
 	func _draw() -> void:
+		if not is_bake_copy and PlaceholderLayer.bake_enabled() and get_viewport() == get_tree().root:
+			if _bake_ready:
+				draw_texture(_bake_viewport.get_texture(), _bake_rect.position - position)
+			else:
+				_draw_live()
+			if not _showing_bake and (not _bake_ready or _state_key() != _baked_key):
+				_bake()
+			_showing_bake = false
+			return
+		_draw_live()
+
+	func _draw_live() -> void:
 		draw_set_transform(-position)  # Draw in café coordinates.
 		if kind == "chair":
 			_draw_chair()
 		else:
 			_draw_table()
+
+	## What this piece's drawing depends on (a table's cups and plates).
+	func _state_key() -> int:
+		var served := []
+		if kind == "table":
+			for s in CafeLayout.get_seats():
+				if s.table == table.id and CafeTables.cups.has(s.id):
+					served.append([s.id, CafeTables.cups[s.id]])
+		return hash([kind, table, seat, cushion, served])
+
+	## The café-space area this piece draws into (generous, from its geometry).
+	func _bounds() -> Rect2:
+		if kind == "chair":
+			var d: float = seat.depth
+			var hip: Vector2 = seat.pos
+			var top := hip.y + 4.0 * d - 135.0 * d
+			return Rect2(hip.x - 85.0 * d, top, 170.0 * d, seat.floor_y + 14.0 - top)
+		var td: float = table.depth
+		var c: Vector2 = table.center
+		var r: Vector2 = table.radii * td
+		var floor_y := c.y + (CafeLayout.SEAT_BELOW_TOP + CafeLayout.SEAT_LEG_DROP) * td
+		return Rect2(c.x - r.x - 24.0, c.y - 56.0 * td, r.x * 2.0 + 48.0, floor_y + 16.0 - (c.y - 56.0 * td))
+
+	func _bake() -> void:
+		if _bake_queued:
+			return
+		_bake_queued = true
+		await get_tree().process_frame
+		if not is_inside_tree():
+			_bake_queued = false
+			return
+		if _bake_viewport == null:
+			var bounds := _bounds()
+			_bake_rect = Rect2(bounds.position.floor(), (bounds.size + Vector2(2, 2)).ceil())
+			_bake_viewport = SubViewport.new()
+			_bake_viewport.size = Vector2i(_bake_rect.size)
+			_bake_viewport.transparent_bg = true
+			_bake_viewport.disable_3d = true
+			_bake_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+			_bake_copy = Piece.new()
+			_bake_copy.is_bake_copy = true
+			_bake_copy.kind = kind
+			_bake_copy.table = table
+			_bake_copy.seat = seat
+			_bake_copy.cushion = cushion
+			_bake_copy.position = position
+			_bake_viewport.add_child(_bake_copy)
+			add_child(_bake_viewport)
+			# Show only this piece's area (set once the viewport is in the tree).
+			_bake_viewport.canvas_transform = Transform2D(0.0, -_bake_rect.position)
+			await get_tree().process_frame
+		else:
+			_bake_copy.queue_redraw()
+			await get_tree().process_frame
+		_baked_key = _state_key()
+		_bake_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		_bake_queued = false
+		if not _bake_ready:
+			_bake_ready = true
+			material = PlaceholderLayer._premult_material()
+		_showing_bake = true
+		queue_redraw()
 
 	func _line(points: PackedVector2Array, width: float, color: Color = LINE) -> void:
 		draw_polyline(points, color, width, true)

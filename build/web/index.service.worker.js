@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797195346|6105395';
+const CACHE_VERSION = '1797196795|5613055';
 /** @type {string} */
 const CACHE_PREFIX = 'Between Sips-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

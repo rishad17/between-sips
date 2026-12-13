@@ -215,22 +215,66 @@ func _ready() -> void:
 			dialogue.advance()
 			dialogue.advance()
 			await get_tree().create_timer(0.3, true, false, true).timeout
+	if options.has("drawcalls"):
+		# Which parts of the scene cost draw calls: hide each node (to --drawcalls=DEPTH
+		# levels) for a few frames and print how many draw calls disappear.
+		await get_tree().create_timer(2.0, true, false, true).timeout
+		var root := get_tree().current_scene
+		var results := []
+		var depth := int(options["drawcalls"])
+		var base := await _measure_draw_calls()
+		print("Draw calls, whole frame: ", base)
+		var queue := [[root, 0]]
+		while not queue.is_empty():
+			var entry: Array = queue.pop_front()
+			var node: Node = entry[0]
+			for child in node.get_children():
+				if child is CanvasItem and (child as CanvasItem).visible:
+					(child as CanvasItem).visible = false
+					var without := await _measure_draw_calls()
+					(child as CanvasItem).visible = true
+					results.append([base - without, str(root.get_path_to(child)), child.get_class()])
+				if entry[1] + 1 < depth and (child is CanvasItem or child is CanvasLayer):
+					queue.append([child, entry[1] + 1])
+				elif child is CanvasLayer and entry[1] + 1 < depth:
+					queue.append([child, entry[1] + 1])
+		results.sort_custom(func(a, b) -> bool: return a[0] > b[0])
+		for r in results.slice(0, 40):
+			print("  %5d  %s (%s)" % r)
+		get_tree().quit()
+		return
 	if options.has("fps"):
 		# Measure the frame rate for N seconds: --fps=10 (vsync off for an honest number).
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		Engine.max_fps = 0
+		if options.has("graphics"):  # --graphics=1|2|3 (High, Medium, Low)
+			Settings.set_graphics(int(options["graphics"]))
+		var vp_rid := get_viewport().get_viewport_rid()
+		RenderingServer.viewport_set_measure_render_time(vp_rid, true)
 		await get_tree().create_timer(1.0, true, false, true).timeout
 		var seconds := float(options["fps"])
 		var start := Time.get_ticks_usec()
 		var frames := Engine.get_process_frames()
 		var worst := 0.0
+		var sums := {"script": 0.0, "render_cpu": 0.0, "gpu": 0.0, "draw_calls": 0.0, "items": 0.0}
+		var samples := 0
 		while Time.get_ticks_usec() - start < seconds * 1000000.0:
 			await get_tree().process_frame
 			worst = maxf(worst, get_process_delta_time())
+			sums.script += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+			sums.render_cpu += RenderingServer.viewport_get_measured_render_time_cpu(vp_rid)
+			sums.gpu += RenderingServer.viewport_get_measured_render_time_gpu(vp_rid)
+			sums.draw_calls += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+			sums.items += Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)
+			samples += 1
 		var elapsed := (Time.get_ticks_usec() - start) / 1000000.0
+		var n := maxf(samples, 1)
 		print("FPS report: avg %.1f fps over %.1f s, worst frame %.1f ms, static memory %.1f MB" % [
 			(Engine.get_process_frames() - frames) / elapsed, elapsed, worst * 1000.0,
 			OS.get_static_memory_usage() / 1048576.0])
+		print("Frame breakdown (avg): scripts %.2f ms, render CPU %.2f ms, GPU %.2f ms, %d draw calls, nodes %d" % [
+			sums.script / n, sums.render_cpu / n, sums.gpu / n, roundi(sums.draw_calls / n),
+			Performance.get_monitor(Performance.OBJECT_NODE_COUNT)])
 		get_tree().quit()
 		return
 	if options.has("capture"):
@@ -240,6 +284,17 @@ func _ready() -> void:
 		image.save_png(options["capture"])
 		print("[DevTools] Screenshot saved: ", options["capture"])
 		get_tree().quit()
+
+
+## Average draw calls over a few frames (after letting a visibility change settle).
+func _measure_draw_calls() -> int:
+	for i in 3:
+		await get_tree().process_frame
+	var total := 0.0
+	for i in 5:
+		await get_tree().process_frame
+		total += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+	return roundi(total / 5.0)
 
 
 func _parse_args() -> Dictionary:

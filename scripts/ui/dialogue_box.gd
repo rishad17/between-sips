@@ -76,6 +76,20 @@ func _ready() -> void:
 	_memory_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_memory_tint)
 	move_child(_memory_tint, 0)  # Behind the portrait and the text panel.
+	_apply_phone_scale()
+
+
+## On a phone the 1920x1080 screen is shrunk to a third of its size, so the
+## dialogue text gets too small to read. Make the whole box (portrait, text,
+## choices) bigger there, grown from the portrait's bottom-left corner so it
+## stays on screen. PCs are unchanged.
+const PHONE_DIALOGUE_SCALE := 1.25
+
+func _apply_phone_scale() -> void:
+	if not (Settings.is_phone() or "--phone-ui" in OS.get_cmdline_user_args()):
+		return
+	pivot_offset = Vector2(PORTRAIT_POSITION.x, size.y)
+	scale = Vector2.ONE * PHONE_DIALOGUE_SCALE
 
 
 ## True while a conversation is running (not while the box is fading out).

@@ -25,9 +25,11 @@ enum Graphics { AUTO, HIGH, MEDIUM, LOW }
 const GRAPHICS_NAMES := ["Auto", "High", "Medium", "Low"]
 var graphics: int = Graphics.AUTO if is_phone() else Graphics.HIGH
 ## The tier Auto settled on (0 High, 1 Medium, 2 Low), remembered between visits.
+## auto_tier is saved as "auto_tier_v2": tiers picked before the art was baked
+## (when phones were far slower) are thrown away and measured again.
 var auto_tier := 0
 ## Phones: how sharp the page is drawn per tier (screen pixels per page pixel). PCs keep full sharpness on High.
-const PHONE_PIXEL_RATIO := [2.0, 1.5, 1.25]
+const PHONE_PIXEL_RATIO := [2.0, 1.75, 1.5]
 ## Auto steps down when the average over a measuring window is below this.
 const AUTO_MIN_FPS := 50.0
 const AUTO_WARMUP := 6.0    ## Seconds to wait after starting or changing tier before measuring.
@@ -172,7 +174,7 @@ func save_settings() -> void:
 	config.set_value("display", "fullscreen", fullscreen)
 	config.set_value("display", "show_fps", show_fps)
 	config.set_value("display", "graphics", graphics)
-	config.set_value("display", "auto_tier", auto_tier)
+	config.set_value("display", "auto_tier_v2", auto_tier)
 	config.set_value("dialogue", "text_speed", text_speed)
 	var error := config.save(SETTINGS_PATH)
 	if error != OK:
@@ -188,5 +190,5 @@ func load_settings() -> void:
 	fullscreen = bool(config.get_value("display", "fullscreen", false))
 	show_fps = bool(config.get_value("display", "show_fps", false))
 	graphics = clampi(int(config.get_value("display", "graphics", graphics)), Graphics.AUTO, Graphics.LOW)
-	auto_tier = clampi(int(config.get_value("display", "auto_tier", 0)), 0, PHONE_PIXEL_RATIO.size() - 1)
+	auto_tier = clampi(int(config.get_value("display", "auto_tier_v2", 0)), 0, PHONE_PIXEL_RATIO.size() - 1)
 	text_speed = clampi(int(config.get_value("dialogue", "text_speed", 1)), 0, TEXT_SPEED_CPS.size() - 1)
