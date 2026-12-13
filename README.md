@@ -179,11 +179,14 @@ Play online: **https://between-sips-gamma.vercel.app** (works on phones in lands
 - `rendering/textures/vram_compression/import_etc2_astc` is on so VRAM-compressed textures also work on phone GPUs.
 - On the web build the Quit buttons are hidden, the game autosaves whenever the tab loses focus, and decorate mode shows Rotate / Put away / Cancel buttons while carrying a piece. Saves live in the browser's storage.
 
+The code is on GitHub at **rishad17/between-sips** (private). Vercel is connected to that repo: every push to `main` deploys `build/web` (see `vercel.json`). Vercel doesn't run Godot, so export locally first and commit the build.
+
 To update the site:
 ```
 D:\Godot\Godot_v4.4-stable_win64_console.exe --headless --path . --export-release "Web" build/web/index.html
-cd build\web
-vercel deploy --prod --yes
+git add -A
+git commit -m "Update web build"
+git push
 ```
 
 ## Performance (Ryzen 5 5625U / Vega integrated graphics)
