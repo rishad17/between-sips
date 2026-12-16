@@ -3,9 +3,11 @@
 ## Page fields
 - **Title:** Between Sips
 - **Short description / tagline:** Every cup has a story. Every person has a reason.
-- **Classification:** Game · **Kind:** Downloadable · **Release status:** In development (until final art is in)
+- **Classification:** Game · **Kind:** HTML (plays in the browser) · **Release status:** In development (until final art is in)
 - **Genre:** Simulation · **Tags:** cozy, cafe, anime, relaxing, story-rich, slice-of-life, management, wholesome, singleplayer, atmospheric
-- **Platform:** Windows · **Input:** Mouse, Keyboard
+- **Platform:** HTML5 (best on a computer) · **Input:** Mouse, Keyboard
+- **AI Disclosure:** Yes - graphics, sound, text & dialogue, and code were made with AI help
+- **Embed:** 1280 × 720, Fullscreen button on, Mobile friendly off
 - **Average session:** A few hours · **Languages:** English
 - **Pricing:** your choice. "No payments" or "Name your own price" suits a demo.
 
@@ -28,18 +30,24 @@
 > - Decorate freely: furniture, wallpapers, floors and curtains, pieces that unlock through the story, and gifts from your guests
 > - Living atmosphere: weather that changes through the day, passers-by with umbrellas, sunbeams at golden hour, a sleepy café cat, and music that follows the time of day
 > - Special days: a Saturday market, storms, the first snow, the café's opening day
-> - A relaxed economy: no failing, no angry customers, no timers to lose to
+> - A relaxed economy: no game over and no angry customers. Miss a mini-game and a guest may be a little disappointed, that's all
 > - Original music, rain ambience and café sounds with separate volume sliders
 > - Multiple save slots and autosave
 >
-> Runs well on integrated graphics (about 80 FPS on a Ryzen 5 laptop with Vega graphics).
+> Best played on a computer, with sound on. It runs slowly on many phones.
+>
+> **This is an early version, and I'd love your feedback**
+> 1. Where did you get bored or confused?
+> 2. Which character do you remember?
+> 3. Would you keep playing? Why, or why not?
+>
+> **Made with AI help:** the code, the code-drawn art, the generated music and sounds, and the first draft of the story were created with generative AI. The current art is a placeholder.
 
-## Upload checklist
-1. Install the Godot 4.4 Windows export templates (Editor → Manage Export Templates), then export (see README → *Exporting*).
-2. Test the exported `BetweenSips.exe` on its own: start a new game, play to closing time, save to a slot, quit, Load Game.
-3. Zip the `build/windows` folder as `BetweenSips_Windows_v0.2.0.zip`. Upload it and tick **Windows**.
-4. Cover image 630×500, screenshots at 1920×1080. `build/press/` holds placeholder-art captures. Replace them once the final art is in, so the page doesn't present placeholders as final artwork.
-5. Content notes: grief and bereavement (the death of a parent, a spouse), heartbreak, loneliness and career burnout, all handled gently; no violence.
-6. Credits: list the artists and composer once the final assets arrive (licences go next to the files in `assets/`). The story text is currently an AI-drafted first draft: rewrite it, or say so, before release.
-7. Optional: install the itch.io app's `butler` tool for one-line updates:
-   `butler push build/windows <your-account>/between-sips:windows --userversion 0.2.0`
+## Upload checklist (browser version)
+1. Export the Web preset, then run `python tools/make_itch_zip.py`. It writes `build/itch/BetweenSips_Web.zip` without the Vercel visitor log.
+2. Upload the zip, tick **This file will be played in the browser**, and set the fields above.
+3. Cover and screenshots are in `build/itch/`. Retake them when the final art is in.
+4. Content notes: grief and bereavement (the death of a parent, a spouse), heartbreak, loneliness and career burnout, all handled gently; no violence.
+5. Test the page while it is still a draft: sound, fullscreen, save, reload, Continue.
+6. Credits: list the artists and composer once final assets arrive.
+7. Windows download (optional): re-export first, since the last exe is older than the current game, then zip `build/windows`.
