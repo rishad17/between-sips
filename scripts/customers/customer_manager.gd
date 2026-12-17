@@ -11,6 +11,7 @@ signal story_started(customer: Customer)
 signal all_guests_left  ## After closing time, once the last guest is out the door.
 signal customer_arrived(customer: Customer)  ## A guest just walked in (Suzanne greets them).
 signal order_served(customer: Customer)      ## An order reached the guest's table.
+signal prepare_requested(order: CafeOrder)   ## A waiting guest was clicked before their order was ready.
 
 const CUSTOMER_SCENE := preload("res://scenes/characters/customer.tscn")
 ## Real seconds between arrivals (random in this range; shorter with better
@@ -221,8 +222,8 @@ func _on_customer_clicked(customer: Customer) -> void:
 			if customer.order.is_ready():
 				_serve(customer)
 			else:
-				var pending := customer.order.describe(customer.order.get_pending_recipe_ids())
-				hud.show_toast("%s is waiting for: %s. Open Brew to prepare it." % [customer.display_name, pending])
+				# Not ready yet: go straight to the Brew station for this guest's order.
+				prepare_requested.emit(customer.order)
 		Customer.State.ENJOYING:
 			# A guest with a chat bubble tells the next part of their story;
 			# anyone else shares a little small talk.

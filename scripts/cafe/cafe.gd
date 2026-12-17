@@ -66,6 +66,7 @@ func _ready() -> void:
 	_customers.customer_arrived.connect(func(c: Customer) -> void: _suzene().greet(c))
 	_customers.order_served.connect(func(c: Customer) -> void: _suzene().on_served(c))
 	_hud.order_ticket_pressed.connect(_on_order_ticket_pressed)
+	_customers.prepare_requested.connect(_on_prepare_requested)
 	_last_autosave_slot = int(GameState.minutes) / AUTOSAVE_EVERY_MINUTES
 	_decorate.spawner = _environment.get_node("DecorSpawner")
 	_decorate.is_seat_taken = _customers.is_seat_taken
@@ -120,6 +121,13 @@ func _on_order_ticket_pressed(order: CafeOrder) -> void:
 			_hud.show_toast("%s isn't ready to be served just yet." % order.customer_name)
 	else:
 		_brew_station.open_for_order(order)
+
+
+## Clicking a waiting guest whose order isn't ready opens Brew on their order.
+func _on_prepare_requested(order: CafeOrder) -> void:
+	if _decorate.is_open() or _photo_viewer.is_open():
+		return
+	_brew_station.open_for_order(order)
 
 
 func _exit_tree() -> void:
